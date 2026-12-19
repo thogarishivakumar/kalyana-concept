@@ -40,14 +40,14 @@
      Google listing; none of them is a photograph of the ritual itself,
      which is why each one says what it shows. */
   var FRAMES = [
-    { base: 'img/m1', wide: 1400, move: 'lift',
-      note: 'The hall dressed and waiting, before anyone is seated.' },
+    { base: 'img/m3', wide: 1400, move: 'lift',
+      note: 'The hall set and empty, chairs out, before the guests.' },
     { base: 'img/m2', wide: 1400, move: 'drift',
       note: 'The room from the back, the red aisle running to the stage.' },
-    { base: 'img/m3', wide: 1400, move: 'rise',
-      note: 'The balcony side, daylight coming through the open wall.' },
+    { base: 'img/m1', wide: 1400, move: 'rise',
+      note: 'The hall in use, guests seated, the aisle kept clear.' },
     { base: 'img/aisle', wide: 1200, move: 'settle',
-      note: 'The aisle, from the front row.' },
+      note: 'The aisle, with the hall full.' },
     { base: 'img/m5', wide: 1400, move: 'open',
       note: 'The floral mandap lit for the evening.' }
   ];
