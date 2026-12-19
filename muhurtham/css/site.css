@@ -485,12 +485,13 @@ html[data-motion="off"] .motion-toggle-dot {
   line-height: 1.5;
   color: var(--muted);
 }
-.g-gate img { max-width: 900px; }
-.g-front img { max-width: 900px; }
-.g-aisle img { max-width: 1200px; }
-.g-floral img { max-width: 640px; }
-.g-seats img { max-width: 1200px; }
+.g-wayin img { max-width: 900px; }
+.g-pink img { max-width: 1400px; }
+.g-ceiling img { max-width: 1200px; }
+.g-backdrop img { max-width: 1400px; }
+.g-ganesha img { max-width: 900px; }
 .g-floor img { max-width: 1400px; }
+.g-use img { max-width: 1000px; margin-inline: auto; }
 
 /* ---------- find us ---------- */
 .find-grid { display: grid; gap: clamp(28px, 4vw, 48px); }
@@ -758,12 +759,14 @@ body.book-visible .callbar {
 
 @media (min-width: 820px) {
   .gallery { align-items: start; }
-  .g-gate { grid-column: span 5; }
-  .g-front { grid-column: span 7; }
-  .g-aisle { grid-column: span 7; }
-  .g-floral { grid-column: span 5; }
-  .g-seats { grid-column: span 6; }
-  .g-floor { grid-column: span 6; }
+  .g-wayin { grid-column: span 4; }
+  .g-pink { grid-column: span 8; }
+  .g-ceiling { grid-column: span 5; }
+  .g-backdrop { grid-column: span 7; }
+  .g-ganesha { grid-column: span 4; }
+  .g-floor { grid-column: span 8; }
+  .g-use { grid-column: span 12; }
+  .g-use figcaption { max-width: 1000px; margin-inline: auto; text-align: center; }
 
   .moment {
     grid-template-columns: 52px minmax(0, 15rem) minmax(0, 1fr);
