@@ -20,7 +20,7 @@ icx:ic.x,icy:ic.y,itop:it,ctop:ct,hero:(document.querySelector('.hero-arch')||{g
 }
 function go(){if(done)return;var m=measure();if(!m){end();return;}
 zooming=true;last.style.transformOrigin=m.ogx.toFixed(2)+'px '+m.ogy.toFixed(2)+'px';el.classList.add('zoom');var D=480;try{zoom=[
-el.animate([{opacity:1,offset:0},{opacity:1,offset:.62},{opacity:.75,offset:.72},{opacity:.18,offset:.86},{opacity:0,offset:1}],
+el.animate([{opacity:1,offset:0},{opacity:1,offset:.68},{opacity:.72,offset:.76},{opacity:.16,offset:.88},{opacity:0,offset:1}],
 {duration:D,easing:'linear',fill:'forwards'}),
 last.animate([
 {transform:'translate(0px,0px) scale(1)',offset:0,easing:'cubic-bezier(.25,.55,.35,1)'},
