@@ -42,6 +42,8 @@
   var scrim = null;
   var warm = null;
   var dusk = null;
+  var steps = null;
+  var count = null;
   var active = false;
   var raf = 0;
   var visible = false;
@@ -95,6 +97,47 @@
     pin.appendChild(scene);
     pin.appendChild(list);
 
+    /* the overlay composition: headline, stepper, counter */
+    var head = doc.createElement('div');
+    head.className = 'aisle-head';
+    var eyebrow = doc.createElement('p');
+    eyebrow.className = 'aisle-eyebrow';
+    eyebrow.textContent = 'The morning';
+    var title = doc.createElement('p');
+    title.className = 'aisle-title';
+    title.innerHTML = 'Five moments,<br>one morning.';
+    head.appendChild(eyebrow);
+    head.appendChild(title);
+    var lede = section.querySelector('.section-head .lede');
+    if (lede) {
+      var ledeCopy = doc.createElement('p');
+      ledeCopy.className = 'aisle-lede';
+      ledeCopy.textContent = lede.textContent;
+      head.appendChild(ledeCopy);
+    }
+    pin.appendChild(head);
+
+    steps = doc.createElement('ol');
+    steps.className = 'aisle-steps';
+    steps.setAttribute('aria-hidden', 'true');
+    items.forEach(function (li) {
+      var h3 = li.querySelector('.moment-type h3');
+      var step = doc.createElement('li');
+      var name = doc.createElement('span');
+      name.className = 'aisle-step-name';
+      name.textContent = h3 ? h3.textContent : '';
+      var dot = doc.createElement('i');
+      step.appendChild(name);
+      step.appendChild(dot);
+      steps.appendChild(step);
+    });
+    pin.appendChild(steps);
+
+    count = doc.createElement('p');
+    count.className = 'aisle-count';
+    count.setAttribute('aria-hidden', 'true');
+    pin.appendChild(count);
+
     /* five chapters, five screens of scroll */
     track.style.height = (items.length * 100 + 40) + 'vh';
     section.classList.add('is-aisle');
@@ -108,6 +151,8 @@
     track = null;
     pin = null;
     photoAisle = photoFloral = scrim = warm = dusk = null;
+    steps = null;
+    count = null;
     parts.forEach(function (p) {
       if (p.type) p.type.style.cssText = '';
       if (p.copy) p.copy.style.opacity = '';
@@ -132,7 +177,7 @@
     var step = 1 / n;
 
     /* the photographs glide: the aisle recedes as the mandap comes up */
-    var scaleA = 1.06 + p * 0.20;
+    var scaleA = 1.0 + p * 0.08;
     photoAisle.style.transform = 'translate3d(0,' + (-p * 3.5).toFixed(2) + '%,' + (-p * 120).toFixed(1) + 'px) scale(' + scaleA.toFixed(3) + ')';
     photoAisle.style.opacity = String(clamp(1 - Math.max(0, p - 0.62) / 0.3, 0, 1));
 
@@ -147,13 +192,22 @@
     /* each moment passes through the frame, far to near */
     var activeIndex = clamp(Math.round(p * n - 0.5), 0, n - 1);
 
+    if (steps) {
+      [].slice.call(steps.children).forEach(function (el, i) {
+        el.classList.toggle('is-on', i === activeIndex);
+      });
+    }
+    if (count) {
+      count.innerHTML = '<b>' + ('0' + (activeIndex + 1)).slice(-2) + '</b> / ' + ('0' + n).slice(-2);
+    }
+
     parts.forEach(function (part, i) {
       var t = (p - (i + 0.5) * step) / step; /* -1 before, 0 at centre, +1 after */
       var z = t * 620;
       var y = t * 7;
       var rot = t * 4;
       if (part.type) {
-        part.type.style.transform = 'translate3d(-50%,-50%,0) translate3d(0,' + y.toFixed(2) + 'vh,' + z.toFixed(1) + 'px) rotateX(' + rot.toFixed(2) + 'deg)';
+        part.type.style.transform = 'translate3d(0,' + y.toFixed(2) + 'vh,' + z.toFixed(1) + 'px) rotateX(' + rot.toFixed(2) + 'deg)';
         part.type.style.opacity = String(clamp(1 - Math.abs(t) * 1.25, 0, 1));
       }
       if (part.copy) {
