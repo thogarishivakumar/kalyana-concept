@@ -25,7 +25,12 @@
   var active = false;
 
   function motionOn() {
-    if (root.getAttribute('data-motion') === 'off') return false;
+    /* main.js owns the decision: it reads the stored choice and falls back
+       to the system setting. The attribute is the answer, so an explicit
+       click can override prefers-reduced-motion without the button lying. */
+    var pref = root.getAttribute('data-motion');
+    if (pref === 'off') return false;
+    if (pref === 'on') return true;
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
@@ -85,8 +90,8 @@
     if (settled) { current.x = target.x; current.y = target.y; }
 
     var coarse = window.matchMedia('(pointer: coarse)').matches;
-    var tilt = coarse ? 0.9 : 1.5;
-    var drift = coarse ? 6 : 9;
+    var tilt = coarse ? 1.3 : 1.8;
+    var drift = coarse ? 7 : 10;
 
     /* one sharp photograph, tilted a degree or two like a head turning,
        with the haze and the motes moving against it */
