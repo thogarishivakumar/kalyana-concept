@@ -122,6 +122,13 @@
       ledeCopy.className = 'aisle-lede';
       ledeCopy.textContent = lede.textContent;
       head.appendChild(ledeCopy);
+
+      /* the times are the only fact in this act, so a phone keeps the first
+         sentence of the lede and drops the rest */
+      var times = doc.createElement('p');
+      times.className = 'aisle-times';
+      times.textContent = lede.textContent.split('. ')[0] + '.';
+      head.appendChild(times);
     }
     pin.appendChild(head);
 
@@ -216,7 +223,7 @@
       var rot = t * 4;
       if (part.type) {
         part.type.style.transform = 'translate3d(0,' + y.toFixed(2) + 'vh,' + z.toFixed(1) + 'px) rotateX(' + rot.toFixed(2) + 'deg)';
-        part.type.style.opacity = String(clamp(1 - Math.abs(t) * 1.25, 0, 1));
+        part.type.style.opacity = String(clamp(1 - Math.abs(t) * 2.2, 0, 1));
       }
       if (part.copy) {
         var on = i === activeIndex;
