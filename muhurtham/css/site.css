@@ -467,12 +467,19 @@ html[data-motion="off"] .motion-toggle-dot {
 
 /* ---------- photographs ---------- */
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(14px, 2.4vw, 30px);
+  --ggap: clamp(14px, 2.4vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ggap);
+  container-type: inline-size;
+}
+.grow {
+  display: flex;
+  width: 100%;
+  gap: var(--ggap);
+  align-items: flex-start;
 }
 .g {
-  grid-column: span 12;
   margin: 0;
   background: var(--paper-lit);
   border: 1px solid var(--rule);
@@ -485,12 +492,16 @@ html[data-motion="off"] .motion-toggle-dot {
   line-height: 1.5;
   color: var(--muted);
 }
-.g-wayin img { max-width: 900px; }
-.g-pink img { max-width: 1400px; }
-.g-ceiling img { max-width: 1200px; }
-.g-backdrop img { max-width: 1400px; }
-.g-ganesha img { max-width: 900px; }
-.g-floor img { max-width: 1400px; }
+/* Rows are equal height: every photograph keeps its own aspect, and the two
+   widths sum to the column. h = (row - gap - the two cards' padding+border)
+   / (a + b), so both captions start on the same line and nothing is cropped. */
+@supports (container-type: inline-size) {
+  .grow img {
+    height: calc((100cqw - var(--ggap) - 44px) / (var(--a) + var(--b)));
+    width: auto;
+    max-width: none;
+  }
+}
 .g-use img { max-width: 1000px; margin-inline: auto; }
 
 /* ---------- find us ---------- */
@@ -759,13 +770,6 @@ body.book-visible .callbar {
 
 @media (min-width: 820px) {
   .gallery { align-items: start; }
-  .g-wayin { grid-column: span 4; }
-  .g-pink { grid-column: span 8; }
-  .g-ceiling { grid-column: span 5; }
-  .g-backdrop { grid-column: span 7; }
-  .g-ganesha { grid-column: span 4; }
-  .g-floor { grid-column: span 8; }
-  .g-use { grid-column: span 12; }
   .g-use figcaption { max-width: 1000px; margin-inline: auto; text-align: center; }
 
   .moment {
@@ -1839,3 +1843,11 @@ body.book-visible .callbar {
   .plate-facts { grid-template-columns: 1fr; gap: 18px; }
   .plate img { border-left: 0; border-right: 0; }
 }
+
+/* equal-height rows stack below the two-up breakpoint (must follow the @supports block) */
+@media (max-width: 819px) {
+  .grow { display: block; }
+  .grow img { height: auto; width: 100%; }
+  .grow > .g + .g { margin-top: var(--ggap); }
+}
+
