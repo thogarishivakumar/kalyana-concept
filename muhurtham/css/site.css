@@ -716,6 +716,13 @@ html[data-motion="off"] .motion-toggle-dot {
   padding-bottom: env(safe-area-inset-bottom, 0px);
   transition: transform 0.28s ease, opacity 0.28s ease;
 }
+body.bar-hidden .callbar {
+  transform: translateY(120%);
+  opacity: 0;
+  pointer-events: none;
+}
+/* an explicit motion choice or the system setting wins: no slide, just gone */
+html[data-motion="off"] .callbar { transition: none; }
 .callbar a {
   display: flex;
   align-items: center;
@@ -1345,4 +1352,31 @@ body.book-visible .callbar {
   background: linear-gradient(to bottom, rgba(246, 236, 220, 0), var(--paper));
   pointer-events: none;
   z-index: 6;
+}
+
+/* ---------- the dots sit on the photograph, not on a plate ----------
+   The scrim above is right for the vertical rail on a wide screen; at
+   phone width the rail becomes a short horizontal row and the same
+   gradient read as a hard-edged floating box. Here the plate goes and
+   each dot carries a tight shadow instead. Declared last on purpose:
+   it has to beat the rail rule above, which has equal specificity. */
+@media (max-width: 759px) {
+  .morning.is-aisle .aisle-steps {
+    padding: 0;
+    background: none;
+    /* with the plate gone the row has to clear the times line above it */
+    top: 238px;
+    filter: drop-shadow(0 1px 2px rgba(18, 5, 9, 0.9));
+  }
+  .morning.is-aisle .aisle-steps li i {
+    border-color: rgba(255, 248, 236, 0.95);
+    box-shadow: 0 0 0 1px rgba(18, 5, 9, 0.35);
+  }
+  .morning.is-aisle .aisle-steps li.is-on i {
+    border-color: var(--brass);
+    box-shadow: 0 0 0 1px rgba(18, 5, 9, 0.35), 0 0 0 4px rgba(224, 190, 114, 0.22);
+  }
+  .morning.is-aisle .aisle-count {
+    text-shadow: 0 1px 2px rgba(18, 5, 9, 0.95), 0 0 10px rgba(18, 5, 9, 0.7);
+  }
 }
