@@ -1358,8 +1358,9 @@ body.book-visible .callbar {
   .morning.is-aisle .aisle-steps {
     padding: 0;
     background: none;
-    /* with the plate gone the row has to clear the times line above it */
-    top: 238px;
+    /* with the plate gone the row sits under the head block, whatever
+       height the lede makes it */
+    top: calc(var(--head-bottom, 238px) + 14px);
     filter: drop-shadow(0 1px 2px rgba(18, 5, 9, 0.9));
   }
   .morning.is-aisle .aisle-steps li i {
@@ -1780,4 +1781,58 @@ body.book-visible .callbar {
   .morning.is-aisle .aisle-steps li.is-on i {
     box-shadow: 0 0 0 1px rgba(18, 5, 9, 0.55), 0 0 0 4px rgba(224, 190, 114, 0.3);
   }
+}
+
+/* ---------- act three: the plate ----------
+   The photograph is landscape (1400x950) and it is the whole point: the gold
+   pillars, the two peacocks and the side garlands only exist across its
+   width, so it is never cropped to a portrait frame. The facts sit above it
+   in three columns, which keeps the image at the column's full width. */
+.plate-facts {
+  margin: 0 0 clamp(28px, 4vw, 52px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.6vw, 40px) clamp(24px, 3vw, 56px);
+}
+.plate-facts dt {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brass-ink);
+  margin: 0 0 8px;
+}
+.plate-facts dd {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.plate { margin: 0; }
+.plate img {
+  display: block;
+  width: 100%;
+  max-width: 1400px;
+  height: auto;
+  border: 1px solid rgba(58, 16, 24, 0.14);
+}
+.plate figcaption {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 1400px;
+}
+.plate figcaption span { max-width: 62ch; }
+.plate-note { color: var(--muted); opacity: 0.85; }
+
+@media (max-width: 899px) {
+  .plate-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 559px) {
+  .plate-facts { grid-template-columns: 1fr; gap: 18px; }
+  .plate img { border-left: 0; border-right: 0; }
 }
