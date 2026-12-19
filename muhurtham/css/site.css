@@ -192,7 +192,7 @@ html[data-motion="off"] .motion-toggle-dot {
   color: var(--wine);
   font-size: clamp(1.0625rem, 0.95rem + 1vw, 1.5rem);
   line-height: 1.85;
-  max-width: 27ch;
+  max-width: 40ch;
 }
 .hero-en {
   margin-top: 12px;
@@ -1396,4 +1396,76 @@ body.book-visible .callbar {
   color: rgba(255, 248, 236, 0.8);
   padding-top: 9px;
   border-top: 1px solid rgba(255, 248, 236, 0.18);
+}
+
+/* ---------- act one: the gate, at its own size ---------- */
+.hero { padding-top: 0; }
+.gate-stage {
+  position: relative;
+  display: grid;
+  background: var(--paper);
+  overflow: hidden;
+}
+.gate-media { margin: 0; width: 100%; display: grid; justify-items: center; }
+.gate-media img {
+  display: block;
+  width: 100%;
+  max-width: 1600px;      /* the file's own width: never upscaled */
+  height: auto;
+}
+.gate-copy { padding: 20px var(--gutter) 4px; }
+.gate-copy h1 { margin-top: 8px; }
+.gate-caption {
+  margin: 0;
+  padding: 0 var(--gutter) 22px;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: right;
+}
+
+@media (min-width: 900px) {
+  .gate-media img {
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+  .gate-stage::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(90deg,
+      rgba(246,236,220,0.96) 0%,
+      rgba(246,236,220,0.88) 24%,
+      rgba(246,236,220,0.40) 42%,
+      rgba(246,236,220,0) 62%);
+  }
+  .gate-copy {
+    position: absolute; z-index: 2;
+    left: 50%; transform: translateX(-50%);
+    bottom: clamp(30px, 4vw, 58px);
+    width: min(var(--wrap), 100% - 2 * var(--gutter));
+    padding: 0;
+  }
+  .gate-caption {
+    position: relative; z-index: 2;
+    width: min(var(--wrap), 100% - 2 * var(--gutter));
+    margin: 14px auto 0;
+    padding: 0;
+    text-align: left;
+  }
+}
+
+/* phone: a taller cut of the gate, and the concept strip on one line */
+@media (max-width: 899px) {
+  .gate-media img {
+    aspect-ratio: 4 / 5;
+    height: auto;
+    object-fit: cover;
+    object-position: 50% 42%;
+  }
+}
+@media (max-width: 480px) {
+  .strip { font-size: 8.5px; letter-spacing: 0.06em; padding: 7px var(--gutter); white-space: nowrap; }
+  .strip span[lang="te"] { font-size: 8.5px; }
 }
