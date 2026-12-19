@@ -1249,3 +1249,61 @@ body.book-visible .callbar {
   .aisle-steps li i { width: 6px; height: 6px; }
   .aisle-count { bottom: auto; top: 214px; left: auto; right: 14px; transform: none; }
 }
+
+/* ---------- audit pass: framing, contrast, the phone stats panel ----------
+   Item 3: the aisle is a full-viewport act. The section's inline padding
+   and its top rule are removed for the pinned track only.
+   Item 4: nothing is stretched past its own file. The aisle photograph is
+   full-bleed up to 1440 (a 1200px file, so at most 1.13x there); above that
+   it is contained at its own size. The 640x748 floral portrait is always
+   contained, because stretching it to fill a desktop is a 3x blow-up. */
+.morning.is-aisle {
+  padding: 0;
+  border-top: 0;
+}
+.morning.is-aisle .aisle-pin { background: var(--tint); }
+.morning.is-aisle .aisle-photo--aisle { background-size: cover; background-position: 50% 55%; }
+.morning.is-aisle .aisle-photo--floral {
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+}
+@media (min-width: 1500px) {
+  .morning.is-aisle .aisle-photo--aisle {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+  }
+}
+
+/* Item 5: the caption number and the right-hand rail have to survive the
+   bright windows and chairs behind them. Light text plus a local scrim,
+   not lighter text alone. */
+.morning.is-aisle .moment-copy::before { color: #f4dca8; }
+.morning.is-aisle .aisle-steps {
+  padding: 14px 14px 14px 30px;
+  background: linear-gradient(to left,
+    rgba(26, 8, 12, 0.58),
+    rgba(26, 8, 12, 0.30) 62%,
+    rgba(26, 8, 12, 0));
+}
+.morning.is-aisle .aisle-lede {
+  display: inline-block;
+  padding: 7px 12px;
+  background: linear-gradient(to right, rgba(26, 8, 12, 0.58), rgba(26, 8, 12, 0.34));
+}
+
+/* Item 6: three stats in a two-column grid left an empty tinted cell at
+   the bottom right on a phone. */
+@media (max-width: 559px) {
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stats li { padding: 14px 10px 16px; }
+  .stats b { font-size: 1.45rem; }
+  .stats span { font-size: 9px; letter-spacing: 0.1em; }
+}
+
+/* the lede is a desktop note; on a phone it collided with the dots and the
+   counter, so it stays out of the overlay there */
+@media (max-width: 759px) {
+  .morning.is-aisle .aisle-lede { display: none; }
+}
