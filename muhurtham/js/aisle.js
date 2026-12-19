@@ -35,8 +35,26 @@
     };
   });
 
+  /* one photograph per moment, and one move per photograph.
+     Every frame is a photograph of this hall, taken from its public
+     Google listing; none of them is a photograph of the ritual itself,
+     which is why each one says what it shows. */
+  var FRAMES = [
+    { base: 'img/m1', wide: 1400, move: 'lift',
+      note: 'The hall dressed and waiting, before anyone is seated.' },
+    { base: 'img/m2', wide: 1400, move: 'drift',
+      note: 'The room from the back, the red aisle running to the stage.' },
+    { base: 'img/m3', wide: 1400, move: 'rise',
+      note: 'The balcony side, daylight coming through the open wall.' },
+    { base: 'img/aisle', wide: 1200, move: 'settle',
+      note: 'The aisle, from the front row.' },
+    { base: 'img/m5', wide: 1400, move: 'open',
+      note: 'The floral mandap lit for the evening.' }
+  ];
+
   var track = null;
   var pin = null;
+  var frames = [];
   var photoAisle = null;
   var photoFloral = null;
   var scrim = null;
@@ -71,13 +89,32 @@
     var scene = doc.createElement('div');
     scene.className = 'aisle-scene';
 
-    photoAisle = doc.createElement('div');
-    photoAisle.className = 'aisle-photo aisle-photo--aisle';
-    photoAisle.setAttribute('aria-hidden', 'true');
-
-    photoFloral = doc.createElement('div');
-    photoFloral.className = 'aisle-photo aisle-photo--floral';
-    photoFloral.setAttribute('aria-hidden', 'true');
+    frames = FRAMES.map(function (f, i) {
+      var layer = doc.createElement('div');
+      layer.className = 'aisle-photo aisle-photo--' + f.move;
+      layer.setAttribute('aria-hidden', 'true');
+      /* the closing frame opens to 1.08, so its resting width is divided by
+         that much: at full open it is still exactly the file's own width */
+      layer.style.setProperty('--frame-w',
+        (f.move === 'open' ? Math.round(f.wide / 1.08) : f.wide) + 'px');
+      /* the two portrait frames carry a lot of plastic chair along the
+         bottom edge; bias the crop upward so the stage and the ceiling
+         carry the frame instead */
+      if (f.move === 'drift') layer.style.setProperty('--frame-y', '32%');
+      if (f.move === 'rise') layer.style.setProperty('--frame-y', '44%');
+      var img = doc.createElement('img');
+      img.alt = '';
+      img.decoding = 'async';
+      img.loading = i < 2 ? 'eager' : 'lazy';
+      /* one file per frame at the photograph's own width: the layer is
+         capped at that width, so the browser never scales it up */
+      img.src = f.base + '-' + f.wide + '.webp';
+      layer.appendChild(img);
+      scene.appendChild(layer);
+      return layer;
+    });
+    photoAisle = frames[0];
+    photoFloral = frames[frames.length - 1];
 
     scrim = doc.createElement('div');
     scrim.className = 'aisle-scrim';
@@ -91,8 +128,6 @@
     dusk.className = 'aisle-dusk';
     dusk.setAttribute('aria-hidden', 'true');
 
-    scene.appendChild(photoAisle);
-    scene.appendChild(photoFloral);
     scene.appendChild(scrim);
     scene.appendChild(warm);
     scene.appendChild(dusk);
@@ -113,7 +148,7 @@
     eyebrow.textContent = 'The morning';
     var title = doc.createElement('p');
     title.className = 'aisle-title';
-    title.innerHTML = 'Five moments,<br>one morning.';
+    title.innerHTML = 'Five moments,<br>one day.';
     head.appendChild(eyebrow);
     head.appendChild(title);
     var lede = section.querySelector('.section-head .lede');
@@ -129,13 +164,21 @@
       times.className = 'aisle-times';
       times.textContent = lede.textContent.split('. ')[0] + '.';
       head.appendChild(times);
+
     }
     pin.appendChild(head);
 
     steps = doc.createElement('ol');
     steps.className = 'aisle-steps';
     steps.setAttribute('aria-hidden', 'true');
-    items.forEach(function (li) {
+    items.forEach(function (li, i) {
+      var copyEl = li.querySelector('.moment-copy');
+      if (copyEl && FRAMES[i]) {
+        var pn = doc.createElement('p');
+        pn.className = 'moment-photo-note';
+        pn.textContent = 'Photograph, not the ceremony: ' + FRAMES[i].note;
+        copyEl.appendChild(pn);
+      }
       var h3 = li.querySelector('.moment-type h3');
       var step = doc.createElement('li');
       var name = doc.createElement('span');
@@ -166,6 +209,7 @@
     track = null;
     pin = null;
     photoAisle = photoFloral = scrim = warm = dusk = null;
+    frames = [];
     steps = null;
     count = null;
     parts.forEach(function (p) {
@@ -191,18 +235,45 @@
     var n = items.length;
     var step = 1 / n;
 
-    /* the photographs glide: the aisle recedes as the mandap comes up */
-    var scaleA = 1.0 + p * 0.08;
-    photoAisle.style.transform = 'translate3d(0,' + (-p * 3.5).toFixed(2) + '%,' + (-p * 120).toFixed(1) + 'px) scale(' + scaleA.toFixed(3) + ')';
-    photoAisle.style.opacity = String(clamp(1 - Math.max(0, p - 0.62) / 0.3, 0, 1));
+    /* one frame per moment, each with its own move. The crossfade is the
+       only thing they share: the movement belongs to the moment.
+       The two ramps overlap by half a fade, so the incoming frame is
+       already half in as the outgoing one is half out and the dark never
+       shows between them. */
+    var nF = frames.length;
+    var fade = step * 0.5;
+    frames.forEach(function (layer, i) {
+      var inEdge = i / nF;
+      var outEdge = (i + 1) / nF;
+      var inRamp = i === 0 ? 1 : clamp((p - (inEdge - fade * 0.5)) / fade, 0, 1);
+      var outRamp = i === nF - 1 ? 1 : clamp((outEdge + fade * 0.5 - p) / fade, 0, 1);
+      layer.style.opacity = String(Math.min(inRamp, outRamp));
 
-    var floralIn = clamp((p - 0.55) / 0.32, 0, 1);
-    photoFloral.style.opacity = String(floralIn);
-    photoFloral.style.transform = 'translate3d(0,0,' + (-160 + floralIn * 160).toFixed(1) + 'px) scale(' + (1.16 - floralIn * 0.10).toFixed(3) + ')';
+      /* u: 0 as the frame arrives, 1 once it has settled */
+      var u = clamp((p - inEdge) / Math.max(0.0001, outEdge - inEdge), 0, 1);
+      var move = FRAMES[i] ? FRAMES[i].move : 'rise';
+      var tf = '';
+      if (move === 'lift') {
+        tf = 'scale(' + (1.02 - 0.02 * u).toFixed(4) + ')';
+        layer.style.clipPath = 'inset(0 0 ' + (6 * (1 - u)).toFixed(2) + '% 0)';
+      } else if (move === 'drift') {
+        tf = 'translate3d(' + (18 * (1 - u)).toFixed(1) + 'px,0,0) scale(' + (1.03 - 0.03 * u).toFixed(4) + ')';
+      } else if (move === 'rise') {
+        tf = 'translate3d(0,' + (14 * (1 - u)).toFixed(1) + 'px,0) scale(' + (1.04 - 0.04 * u).toFixed(4) + ')';
+      } else if (move === 'settle') {
+        tf = 'rotate(' + (0.8 * (1 - u)).toFixed(3) + 'deg) scale(' + (1.05 - 0.05 * u).toFixed(4) + ')';
+      } else {
+        /* the closing frame: the widest move of the five */
+        tf = 'scale(' + (1.00 + 0.08 * u).toFixed(4) + ')';
+      }
+      layer.style.transform = tf;
+    });
 
-    scrim.style.opacity = String(clamp(0.55 + p * 0.45, 0, 1));
-    warm.style.opacity = String(clamp(p * 1.15, 0, 1));
-    dusk.style.opacity = String(clamp((p - 0.58) / 0.42, 0, 1));
+    /* five photographs, not two: the tints have to stay light enough that
+       the frame is still a photograph and not a wash */
+    scrim.style.opacity = String(clamp(0.30 + p * 0.26, 0, 1));
+    warm.style.opacity = String(clamp(p * 0.55, 0, 1));
+    dusk.style.opacity = String(clamp((p - 0.80) / 0.20, 0, 1) * 0.6);
 
     /* each moment passes through the frame, far to near */
     var activeIndex = clamp(Math.round(p * n - 0.5), 0, n - 1);
