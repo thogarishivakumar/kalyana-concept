@@ -1469,3 +1469,315 @@ body.book-visible .callbar {
   .strip { font-size: 8.5px; letter-spacing: 0.06em; padding: 7px var(--gutter); white-space: nowrap; }
   .strip span[lang="te"] { font-size: 8.5px; }
 }
+
+/* ---------- act two: the type page (moment 02) ---------- */
+.aisle-photo--panel {
+  background: var(--paper-lit);
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+.aisle-photo--panel::after {
+  content: "";
+  position: absolute;
+  inset: clamp(28px, 4vw, 56px);
+  border: 1px solid var(--rule);
+  pointer-events: none;
+}
+.aisle-track.is-panel .moment-type h3 {
+  color: var(--wine);
+  text-shadow: none;
+}
+.aisle-track.is-panel .moment-type h4 {
+  color: var(--muted);
+  text-shadow: none;
+}
+.aisle-track.is-panel .moment-copy {
+  background: transparent;
+  border-left: 2px solid var(--brass);
+  color: var(--ink);
+  text-shadow: none;
+}
+.aisle-track.is-panel .moment-copy::before { color: var(--brass-ink); }
+.aisle-track.is-panel .aisle-eyebrow,
+.aisle-track.is-panel .aisle-title { color: var(--wine); text-shadow: none; }
+.aisle-track.is-panel .aisle-lede { background: transparent; color: var(--ink); box-shadow: none; }
+.aisle-track.is-panel .aisle-steps { background: rgba(246,236,220,0.72); }
+.aisle-track.is-panel .aisle-steps li { color: var(--muted); }
+.aisle-track.is-panel .aisle-steps li.is-on { color: var(--wine); }
+.aisle-track.is-panel .aisle-count { color: var(--muted); }
+.aisle-track.is-panel .aisle-count b { color: var(--wine); }
+.aisle-track.is-panel .moment-type { bottom: clamp(238px, 34vh, 320px); }
+.aisle-panel-foot {
+  position: absolute;
+  left: clamp(46px, 6vw, 100px);
+  right: clamp(46px, 6vw, 100px);
+  bottom: clamp(52px, 9vh, 96px);
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(0.8rem, 1.15vw, 0.92rem);
+  line-height: 1.5;
+  max-width: 46ch;
+}
+.morning.is-aisle .aisle-track.is-panel .aisle-lede {
+  color: var(--ink);
+  background: none;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+/* ---------- act two: the name inside the card, and the plate ----------
+   The overlay name was tuned on frames that gave it dark ground. The
+   lightest frame in the act (moment 01) does not, so the name now travels
+   inside the copy card, which carries its own scrim: contrast is a
+   property of the card, not of whatever the photograph happens to do. */
+.morning.is-aisle .moment-type { display: none; }
+
+.morning.is-aisle .moment-name { margin: 0 0 11px; }
+.morning.is-aisle .moment-name-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 3.1vw, 2.5rem);
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  color: #fff8ec;
+}
+.moment-name-te {
+  margin: 5px 0 0;
+  font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+  color: #ffe9c4;
+}
+@media (max-width: 759px) {
+  .morning.is-aisle .moment-name-title { font-size: clamp(1.45rem, 6.6vw, 2rem); }
+}
+
+/* moment 02 has no photograph, so it is a plate: one hairline-framed card
+   of ink on paper, and the paper around it is margin. */
+.aisle-photo--panel {
+  background: var(--paper);
+  box-shadow: none;
+}
+.aisle-photo--panel::after { display: none; }
+.aisle-plate {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(86vw, 40rem);
+  padding: clamp(28px, 4vw, 54px) clamp(24px, 4.4vw, 58px);
+  background: var(--paper-lit);
+  border: 1px solid var(--rule);
+  box-shadow: 0 22px 60px rgba(58, 16, 24, 0.08);
+}
+.aisle-plate h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  color: var(--wine);
+}
+.aisle-plate .plate-te {
+  margin: 8px 0 0;
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  color: var(--muted);
+}
+.aisle-plate .plate-copy {
+  margin: clamp(20px, 2.6vw, 28px) 0 0;
+  font-size: clamp(0.95rem, 1.35vw, 1.05rem);
+  line-height: 1.6;
+  color: var(--ink);
+}
+.aisle-plate .plate-foot {
+  margin: clamp(22px, 3vw, 30px) 0 0;
+  padding-top: clamp(14px, 1.8vw, 18px);
+  border-top: 1px solid var(--rule);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.75;
+  text-transform: uppercase;
+  color: var(--brass-ink);
+  max-width: 36ch;
+}
+.morning.is-aisle .moment.moment--plate .moment-copy { display: none; }
+
+@media (max-width: 759px) {
+  .aisle-plate {
+    top: auto;
+    bottom: 104px;
+    transform: translateX(-50%);
+    width: calc(100vw - 28px);
+    padding: 24px 20px 22px;
+  }
+  .aisle-plate h3 { font-size: clamp(1.75rem, 8.4vw, 2.3rem); }
+  .aisle-plate .plate-foot { font-size: 9.5px; letter-spacing: 0.14em; }
+}
+/* the phone's times line is the lede's stand-in on a phone, so it has to
+   invert with the rest of the overlay on the plate slot */
+.aisle-track.is-panel .aisle-times {
+  color: var(--ink);
+  text-shadow: none;
+}
+.aisle-plate .plate-copy { max-width: 42ch; }
+
+/* ---------- act two: ground under the headline ----------
+   The headline is the same words on all five frames, and the lightest
+   frame in the act is a pale drape. Rather than tune a scrim per frame,
+   the head block carries its own soft ground on every frame: strong
+   enough for the lightest photograph, invisible on the dark ones. */
+.aisle-head { z-index: 6; }
+.aisle-head::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -22px -34px -26px -30px;
+  border-radius: 4px;
+  background:
+    radial-gradient(120% 120% at 12% 30%, rgba(26, 8, 12, 0.70), rgba(26, 8, 12, 0.46) 58%, rgba(26, 8, 12, 0) 88%);
+  pointer-events: none;
+}
+.aisle-track.is-panel .aisle-head::before { display: none; }
+
+/* the card the name now lives in needs to be a ground, not a tint */
+.morning.is-aisle .moment-copy {
+  background: linear-gradient(to right, rgba(26, 8, 12, 0.86), rgba(26, 8, 12, 0.64));
+  box-shadow: 0 18px 44px rgba(26, 8, 12, 0.22);
+}
+@media (max-width: 759px) {
+  .morning.is-aisle .moment-copy {
+    background: linear-gradient(to bottom, rgba(26, 8, 12, 0.88), rgba(26, 8, 12, 0.72));
+  }
+}
+/* the card's own text rules reach these two lines, so they are re-stated
+   at a specificity that survives them */
+.morning.is-aisle .moment-name-te {
+  color: #ffe9c4;
+  text-shadow: none;
+}
+
+/* ---------- act two: the top scrim ----------
+   A radial centred on the head shows its own shape whenever the ground
+   behind it is light. This is a full-width band instead: dark at the top
+   edge of the frame, gone by 45% of its height, on every frame. It has no
+   outline to give away, and on the dark frames there is nothing to darken. */
+.aisle-head::before { display: none; }
+.aisle-pin::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 72vh;
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+    rgba(26, 8, 12, 0.80) 0%,
+    rgba(26, 8, 12, 0.70) 14%,
+    rgba(26, 8, 12, 0.52) 30%,
+    rgba(26, 8, 12, 0.30) 42%,
+    rgba(26, 8, 12, 0.10) 56%,
+    rgba(26, 8, 12, 0) 68%);
+}
+.aisle-track.is-panel .aisle-pin::before { display: none; }
+
+/* the moment rail on the plate slot keeps the photograph treatment's grey
+   panel, which reads as a box on cream */
+.aisle-track.is-panel .aisle-steps { background: none; }
+
+/* the plate centres in the space between the head block and the call bar,
+   not on the viewport */
+@media (max-width: 759px) {
+  .aisle-plate {
+    top: 56%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* ---------- act two: full-bleed sources, and the plate at the foot ----------
+   All four photographs are cut from the listing's own originals (the =s0
+   files, 4640 wide) to 1600 wide, so at a 1440 frame cover fills edge to
+   edge with no upscaling and no maroon band at the sides. */
+.morning.is-aisle .aisle-photo { max-width: var(--frame-w, 1600px); }
+
+/* the lede is carried by the band now; a box with an edge on a pale drape
+   is the same defect as the radial */
+.morning.is-aisle .aisle-lede {
+  background: none;
+  padding: 0;
+  text-shadow: 0 1px 14px rgba(18, 5, 9, 0.75);
+}
+
+/* a phone card that lets the flowers through the ends of the lines */
+@media (max-width: 759px) {
+  .morning.is-aisle .moment-copy {
+    background: rgba(22, 7, 10, 0.94);
+  }
+}
+
+/* the plate takes the copy card's place: same gutter, same width, same
+   foot. The empty paper above it is where the photograph would be. */
+@media (min-width: 760px) {
+  .aisle-plate {
+    left: clamp(18px, 6vw, 92px);
+    bottom: clamp(92px, 15vh, 130px);
+    top: auto;
+    transform: none;
+    width: min(86vw, 30rem);
+    padding: 22px 24px 20px;
+  }
+  .aisle-plate h3 { font-size: clamp(1.45rem, 2.3vw, 1.95rem); }
+  .aisle-plate .plate-copy { font-size: 0.9375rem; margin-top: 14px; }
+  .aisle-plate .plate-foot { margin-top: 16px; padding-top: 12px; font-size: 9.5px; letter-spacing: 0.14em; }
+}
+@media (max-width: 759px) {
+  .aisle-plate {
+    left: 14px;
+    right: 14px;
+    bottom: 92px;
+    top: auto;
+    transform: none;
+    width: auto;
+    padding: 18px 16px 16px;
+  }
+}
+
+/* ---------- the lede belongs to the act, not to every frame ----------
+   The same three lines sat on all five photographs as chrome over the
+   picture, and on the two bright frames white type over pale garlands is
+   not readable whatever the band does. The lede introduces the act, so it
+   rides the first frame and leaves the rest clean; the eyebrow and the
+   headline are short enough to carry all five. The phone's times line is
+   the same sentence in another form and follows the same rule. */
+.aisle-lede, .aisle-times { transition: opacity 0.4s ease, visibility 0.4s linear; }
+.aisle-track:not(.is-intro) .aisle-lede,
+.aisle-track:not(.is-intro) .aisle-times {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ---------- the pale pill behind the counter and the rail ----------
+   It was never a box. Both elements carry a wide dark text-shadow so the
+   type survives a bright photograph; on the plate slot that shadow sits
+   on cream and reads as a grey pill behind the words, and on a phone it
+   reads the same way over pale garlands. On paper the shadow goes, and on
+   a phone the glow is cut back to a tight edge shadow that only holds the
+   glyphs. */
+.aisle-track.is-panel .aisle-steps li,
+.aisle-track.is-panel .aisle-count,
+.aisle-track.is-panel .aisle-count b { text-shadow: none; }
+.aisle-track.is-panel .aisle-steps { filter: none; }
+
+@media (max-width: 759px) {
+  .morning.is-aisle .aisle-count {
+    text-shadow: 0 1px 2px rgba(18, 5, 9, 0.9);
+  }
+  .morning.is-aisle .aisle-steps {
+    filter: none;
+  }
+  .morning.is-aisle .aisle-steps li i {
+    box-shadow: 0 0 0 1px rgba(18, 5, 9, 0.55), 0 1px 3px rgba(18, 5, 9, 0.6);
+  }
+  .morning.is-aisle .aisle-steps li.is-on i {
+    box-shadow: 0 0 0 1px rgba(18, 5, 9, 0.55), 0 0 0 4px rgba(224, 190, 114, 0.3);
+  }
+}
