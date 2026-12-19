@@ -55,8 +55,6 @@
   var track = null;
   var pin = null;
   var frames = [];
-  var photoAisle = null;
-  var photoFloral = null;
   var scrim = null;
   var warm = null;
   var dusk = null;
@@ -113,9 +111,6 @@
       scene.appendChild(layer);
       return layer;
     });
-    photoAisle = frames[0];
-    photoFloral = frames[frames.length - 1];
-
     scrim = doc.createElement('div');
     scrim.className = 'aisle-scrim';
     scrim.setAttribute('aria-hidden', 'true');
@@ -208,7 +203,7 @@
     track.parentNode.removeChild(track);
     track = null;
     pin = null;
-    photoAisle = photoFloral = scrim = warm = dusk = null;
+    scrim = warm = dusk = null;
     frames = [];
     steps = null;
     count = null;
