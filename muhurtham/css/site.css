@@ -985,7 +985,7 @@ body.book-visible .callbar {
 }
 .aisle-photo {
   position: absolute;
-  inset: -6%;
+  inset: 0;
   background-size: cover;
   background-position: 50% 55%;
   will-change: transform, opacity;
@@ -1005,7 +1005,8 @@ body.book-visible .callbar {
   pointer-events: none;
   background:
     radial-gradient(70% 50% at 50% 46%, rgba(45, 12, 18, 0.74), rgba(45, 12, 18, 0.42) 55%, rgba(45, 12, 18, 0.12) 82%),
-    linear-gradient(to bottom, rgba(58, 16, 24, 0.22), rgba(58, 16, 24, 0) 30%);
+    linear-gradient(to bottom, rgba(58, 16, 24, 0.22), rgba(58, 16, 24, 0) 30%),
+    linear-gradient(to left, rgba(32, 10, 15, 0.5), rgba(32, 10, 15, 0) 24%);
   opacity: 0;
 }
 .aisle-warm,
@@ -1041,6 +1042,7 @@ body.book-visible .callbar {
   border: 0;
 }
 .morning.is-aisle .moment-num {
+  display: none;
   position: absolute;
   top: clamp(28px, 9vh, 96px);
   left: 50%;
@@ -1052,40 +1054,41 @@ body.book-visible .callbar {
 }
 .morning.is-aisle .moment-type {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(92vw, 46rem);
-  text-align: center;
+  left: clamp(18px, 6vw, 92px);
+  bottom: clamp(150px, 30vh, 260px);
+  width: min(86vw, 28rem);
+  text-align: left;
   transform-style: preserve-3d;
   will-change: transform, opacity;
-  text-shadow: 0 2px 10px rgba(38, 10, 15, 0.75), 0 8px 40px rgba(38, 10, 15, 0.55);
+  text-shadow: 0 2px 10px rgba(38, 10, 15, 0.8), 0 8px 40px rgba(38, 10, 15, 0.6);
 }
 .morning.is-aisle .moment-type h3 {
   margin: 0;
   color: #fff8ec;
-  font-size: clamp(2.1rem, 7.4vw, 5.6rem);
+  font-size: clamp(1.7rem, 3.6vw, 3rem);
   line-height: 1.02;
   letter-spacing: 0.01em;
 }
 .morning.is-aisle .moment-type h4 {
-  margin-top: 10px;
+  margin-top: 6px;
   color: #ffe9c4;
-  font-size: clamp(1.05rem, 3.2vw, 1.9rem);
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
   text-shadow: 0 2px 18px rgba(58, 16, 24, 0.5);
 }
 .morning.is-aisle .moment-copy {
   position: absolute;
-  left: clamp(18px, 6vw, 90px);
-  bottom: clamp(28px, 9vh, 96px);
-  width: min(88vw, 34rem);
+  left: clamp(18px, 6vw, 92px);
+  bottom: clamp(92px, 15vh, 130px);
+  width: min(86vw, 30rem);
   max-width: none;
   margin: 0;
-  padding: 18px 20px 20px;
-  background: rgba(246, 236, 220, 0.93);
+  padding: 14px 18px 15px;
+  background: rgba(32, 10, 15, 0.55);
   border-left: 2px solid var(--brass);
-  color: var(--ink);
-  font-size: clamp(0.95rem, 1.6vw, 1.0625rem);
-  line-height: 1.6;
+  color: #fdf4e4;
+  font-size: clamp(0.9rem, 1.35vw, 1rem);
+  line-height: 1.55;
+  text-shadow: 0 1px 8px rgba(38, 10, 15, 0.75);
   opacity: 0;
   will-change: opacity, transform;
 }
@@ -1105,11 +1108,135 @@ body.book-visible .callbar {
     /* clear of the call bar, which is fixed to the bottom of the phone */
     bottom: 92px;
     width: auto;
-    padding: 14px 16px 16px;
-    font-size: 0.9rem;
+    padding: 12px 14px 13px;
+    background: rgba(32, 10, 15, 0.62);
+    font-size: 0.875rem;
   }
-  .morning.is-aisle .moment-type h3 { font-size: clamp(1.9rem, 10.5vw, 3rem); }
+  .morning.is-aisle .moment-type { bottom: 240px; left: 14px; right: 14px; width: auto; }
+  .morning.is-aisle .moment-type h3 { font-size: clamp(1.6rem, 8vw, 2.2rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   .morning.is-aisle .aisle-pin { height: auto; position: static; perspective: none; }
+}
+
+
+/* ---------- act two overlay: headline, stepper, counter ----------
+   The composition of the second mockup. Built by aisle.js, so it only
+   exists when the pin does. */
+.morning.is-aisle .section-head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.aisle-head {
+  position: absolute;
+  top: clamp(24px, 10vh, 96px);
+  left: clamp(18px, 6vw, 92px);
+  z-index: 5;
+  max-width: min(88vw, 33rem);
+  color: #fff8ec;
+}
+.aisle-eyebrow {
+  margin: 0 0 12px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #ffe9c4;
+}
+.aisle-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(2.1rem, 5.2vw, 4.3rem);
+  line-height: 1.0;
+  letter-spacing: 0.005em;
+  text-shadow: 0 2px 16px rgba(38, 10, 15, 0.6);
+}
+.aisle-lede {
+  margin: 16px 0 0;
+  max-width: 34ch;
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+  line-height: 1.55;
+  color: rgba(255, 248, 236, 0.9);
+  text-shadow: 0 1px 12px rgba(32, 10, 15, 0.85);
+}
+.aisle-steps {
+  position: absolute;
+  right: clamp(16px, 4vw, 64px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 18px;
+}
+.aisle-steps li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 248, 236, 0.66);
+  text-shadow: 0 1px 8px rgba(32, 10, 15, 0.85);
+  transition: color 0.25s ease;
+}
+.aisle-steps li i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+.aisle-steps li.is-on { color: #fff8ec; }
+.aisle-steps li.is-on i {
+  background: var(--brass);
+  border-color: var(--brass);
+  box-shadow: 0 0 0 4px rgba(224, 190, 114, 0.2);
+}
+.aisle-count {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(20px, 5vh, 54px);
+  transform: translateX(-50%);
+  z-index: 5;
+  margin: 0;
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  color: rgba(255, 248, 236, 0.78);
+  text-shadow: 0 1px 8px rgba(32, 10, 15, 0.85);
+}
+.aisle-count b { font-weight: 600; color: #fff8ec; }
+
+@media (max-width: 759px) {
+  .aisle-head { top: 84px; left: 14px; right: 14px; max-width: none; }
+  .aisle-title { font-size: clamp(1.45rem, 7.4vw, 1.95rem); }
+  .aisle-lede { display: none; }
+  .aisle-steps {
+    top: 212px;
+    bottom: auto;
+    left: 14px;
+    right: auto;
+    transform: none;
+    grid-auto-flow: column;
+    gap: 10px;
+  }
+  .aisle-steps li { grid-template-columns: auto; }
+  .aisle-step-name {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .aisle-steps li i { width: 6px; height: 6px; }
+  .aisle-count { bottom: auto; top: 214px; left: auto; right: 14px; transform: none; }
 }
