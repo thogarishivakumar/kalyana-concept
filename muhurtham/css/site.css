@@ -1307,3 +1307,42 @@ body.book-visible .callbar {
 @media (max-width: 759px) {
   .morning.is-aisle .aisle-lede { display: none; }
 }
+
+/* ---------- the fixed call bar must never sit on top of body text ----------
+   base.css reserves the bar height at the end of the document; these rules
+   reserve it at the end of every section too, so whenever a section's last
+   line comes to rest at the bottom of a phone screen the bar is over
+   padding rather than over words. */
+@media (max-width: 899px) {
+  .section { padding-bottom: calc(var(--sect-y) + var(--bar-h)); }
+  .footer { padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 8px); }
+}
+
+/* the times, kept on a phone where the full lede is hidden */
+.aisle-times { display: none; }
+@media (max-width: 759px) {
+  .aisle-times {
+    display: block;
+    margin: 10px 0 0;
+    max-width: 30ch;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: rgba(255, 248, 236, 0.92);
+    text-shadow: 0 1px 10px rgba(32, 10, 15, 0.9);
+  }
+}
+
+/* the act ended on a hard edge of the dusk overlay where it met the next
+   section; it now dissolves into the paper instead */
+.morning.is-aisle .aisle-track { position: relative; }
+.morning.is-aisle .aisle-track::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 96px;
+  background: linear-gradient(to bottom, rgba(246, 236, 220, 0), var(--paper));
+  pointer-events: none;
+  z-index: 6;
+}
