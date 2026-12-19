@@ -999,21 +999,28 @@ body.book-visible .callbar {
   inset: 0;
   transform-style: preserve-3d;
 }
+/* One layer per moment. The layer is capped at the photograph's own pixel
+   width (--frame-w is set from the file's real size in aisle.js), so nothing
+   is ever stretched past the file it came from; whatever the cap leaves at
+   the sides is the dark of the room, not a lighter box. */
 .aisle-photo {
   position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: 50% 55%;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  max-width: var(--frame-w, 1400px);
+  overflow: hidden;
+  opacity: 0;
   will-change: transform, opacity;
 }
-.aisle-photo--aisle { background-image: url("../img/aisle-900.webp"); }
-@media (min-width: 900px) {
-  .aisle-photo--aisle { background-image: url("../img/aisle-1200.webp"); }
-}
-.aisle-photo--floral {
-  background-image: url("../img/floral-640.webp");
-  background-position: 50% 40%;
-  opacity: 0;
+.aisle-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% var(--frame-y, 50%);
 }
 .aisle-scrim {
   position: absolute;
@@ -1071,7 +1078,7 @@ body.book-visible .callbar {
 .morning.is-aisle .moment-type {
   position: absolute;
   left: clamp(18px, 6vw, 92px);
-  bottom: clamp(150px, 30vh, 260px);
+  bottom: clamp(210px, 37vh, 340px);
   width: min(86vw, 28rem);
   text-align: left;
   transform-style: preserve-3d;
@@ -1128,7 +1135,7 @@ body.book-visible .callbar {
     background: rgba(32, 10, 15, 0.62);
     font-size: 0.875rem;
   }
-  .morning.is-aisle .moment-type { bottom: 240px; left: 14px; right: 14px; width: auto; }
+  .morning.is-aisle .moment-type { bottom: 336px; left: 14px; right: 14px; width: auto; }
   .morning.is-aisle .moment-type h3 { font-size: clamp(1.6rem, 8vw, 2.2rem); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1268,20 +1275,7 @@ body.book-visible .callbar {
   padding: 0;
   border-top: 0;
 }
-.morning.is-aisle .aisle-pin { background: var(--tint); }
-.morning.is-aisle .aisle-photo--aisle { background-size: cover; background-position: 50% 55%; }
-.morning.is-aisle .aisle-photo--floral {
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: 50% 50%;
-}
-@media (min-width: 1500px) {
-  .morning.is-aisle .aisle-photo--aisle {
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: 50% 50%;
-  }
-}
+.morning.is-aisle .aisle-pin { background: #1a080c; }
 
 /* Item 5: the caption number and the right-hand rail have to survive the
    bright windows and chairs behind them. Light text plus a local scrim,
@@ -1379,4 +1373,27 @@ body.book-visible .callbar {
   .morning.is-aisle .aisle-count {
     text-shadow: 0 1px 2px rgba(18, 5, 9, 0.95), 0 0 10px rgba(18, 5, 9, 0.7);
   }
+}
+
+/* ---------- what the photograph actually is ----------
+   The act describes five rituals and shows five photographs of the hall.
+   Saying so once, plainly, is the difference between art direction and a
+   false claim about a real venue. */
+.aisle-note {
+  margin: 10px 0 0;
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  color: rgba(255, 248, 236, 0.74);
+  text-shadow: 0 1px 8px rgba(32, 10, 15, 0.8);
+}
+/* two classes deep: .moment p sets the ink colour and would otherwise win */
+.moment-copy .moment-photo-note {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: rgba(255, 248, 236, 0.8);
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 248, 236, 0.18);
 }
