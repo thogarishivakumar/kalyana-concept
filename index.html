@@ -7,6 +7,19 @@
 <meta name="theme-color" content="#14100f">
 <title>Sri Laxmi Kalyana Mandapam · Kanteshwar, Nizamabad</title>
 <meta name="description" content="A design concept for Sri Laxmi Kalyana Mandapam, Kanteshwar, Nizamabad. Not the venue's live site.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sri Laxmi Kalyana Mandapam">
+<meta property="og:title" content="Sri Laxmi Kalyana Mandapam · Kanteshwar, Nizamabad">
+<meta property="og:description" content="A design concept for Sri Laxmi Kalyana Mandapam, Kanteshwar, Nizamabad. Not the venue's live site.">
+<meta property="og:url" content="https://thogarishivakumar.github.io/kalyana-concept/">
+<meta property="og:image" content="https://thogarishivakumar.github.io/kalyana-concept/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The golden entrance arch and lawn at Sri Laxmi Kalyana Mandapam.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sri Laxmi Kalyana Mandapam · Kanteshwar, Nizamabad">
+<meta name="twitter:description" content="A design concept for Sri Laxmi Kalyana Mandapam, Kanteshwar, Nizamabad. Not the venue's live site.">
+<meta name="twitter:image" content="https://thogarishivakumar.github.io/kalyana-concept/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314100f'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='15' fill='%23c49a52' text-anchor='middle'%3ESL%3C/text%3E%3C/svg%3E">
 <script>var _d=document.documentElement;_d.className+=' js';</script>
 <style>
@@ -208,6 +221,7 @@ figcaption{max-width:var(--max);margin:0 auto;padding:14px var(--pad) 0;font-siz
   --wine:#6d1a24; --wine-rgb:109,26,36;
   --gold:#a8873f; --gold-rgb:168,135,63;
   --gold-lt:#8c6d2c;
+  --gold-deep:#755a22;
   --muted:#7b6152;
   --deep:#efdfc6; --deep2:#f1e4d0; --tint:#efdfc6;
   --line:rgba(58,16,24,.16); --line-d:rgba(58,16,24,.14);
@@ -243,7 +257,7 @@ h3{font-size:1.06rem}
 .facts ul{background:rgba(58,16,24,.12)}
 .facts li{background:var(--paper)}
 .facts b{color:var(--wine)}
-.facts .note{color:var(--muted)}
+.facts .note{color:var(--muted);background:var(--paper)}
 .facts span{color:var(--muted)}
 .ph{background:var(--tint)}
 .gal figure{background:var(--tint)}
@@ -265,6 +279,33 @@ input::placeholder{color:rgba(var(--ink-rgb),.46)}
 .hero h1,.runs h3,.four,.addr b{color:var(--ink)}
 .hero h1{color:var(--ink)}
 .four em{color:var(--wine)}
+/* audit fixes */
+[hidden]{display:none!important}
+.runs .t{color:var(--gold-deep)}
+.gal figcaption{color:rgba(var(--on-rgb),.72)}
+.owner-ph{color:rgba(var(--wine-rgb),.78)}
+.gal img{height:auto;object-fit:fill}
+@media(min-width:820px){
+  .gal figure:first-of-type{grid-column:1/-1;background:transparent}
+  .gal figure:first-of-type img{max-width:560px;margin:0 auto}
+  .gal figure:first-of-type figcaption{max-width:560px;margin:0 auto;text-align:center}
+}
+.bleed--col{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.bleed--col figcaption{padding-left:0;padding-right:0}
+.label .te{font-size:15px;letter-spacing:0;text-transform:none;line-height:1.6}
+.cbar .te{font-size:12.5px;letter-spacing:0;text-transform:none}
+.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;background:transparent;border:1px solid rgba(58,16,24,.3);color:var(--ink);cursor:pointer;border-radius:0}
+.menu-btn i,.menu-btn i::before,.menu-btn i::after{display:block;width:17px;height:1.5px;background:currentColor;content:""}
+.menu-btn i{position:relative}
+.menu-btn i::before{position:absolute;left:0;top:-5.5px}
+.menu-btn i::after{position:absolute;left:0;top:5.5px}
+.menu-btn:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.nav nav{display:flex;align-items:center}
+@media(min-width:900px){.menu-btn{display:none}}
+.nav.open ul{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;margin:0;padding:4px var(--pad) 10px;background:var(--paper);border-top:1px solid rgba(58,16,24,.18);border-bottom:1px solid rgba(58,16,24,.18);box-shadow:0 14px 26px rgba(58,16,24,.14)}
+.nav.open ul li{border-bottom:1px solid rgba(58,16,24,.12)}
+.nav.open ul li:last-child{border-bottom:0}
+.nav.open a.n{display:block;padding:14px 0;font-size:15.5px;border-bottom:0}
 </style>
 </head>
 <body>
@@ -273,11 +314,11 @@ input::placeholder{color:rgba(var(--ink-rgb),.46)}
 </svg>
 
 <a class="skip" href="#main">Skip to content</a>
-<p class="cbar">Design concept · not the venue’s live site · కాన్సెప్ట్ డిజైన్</p>
+<p class="cbar">Design concept · not the venue’s live site · <span class="te" lang="te">కాన్సెప్ట్ డిజైన్</span></p>
 <header class="nav" id="nav">
   <a class="brand" href="#top">Sri Laxmi Kalyana Mandapam<small>Kanteshwar · Nizamabad</small></a>
   <nav aria-label="Sections">
-    <ul>
+    <ul id="navlist">
       <li><a class="n" href="#dates">Dates</a></li>
       <li><a class="n" href="#morning">The morning</a></li>
       <li><a class="n" href="#hall">The hall</a></li>
@@ -286,6 +327,7 @@ input::placeholder{color:rgba(var(--ink-rgb),.46)}
       <li><a class="n" href="#photos">Photos</a></li>
       <li><a class="n" href="#find">Find us</a></li>
     </ul>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlist" aria-label="Open menu"><i></i></button>
   </nav>
 </header>
 
@@ -300,7 +342,7 @@ input::placeholder{color:rgba(var(--ink-rgb),.46)}
   </div>
   <div class="hero-in">
     <h1>Sri Laxmi<br>Kalyana Mandapam</h1>
-    <p class="te te-line">ముహూర్తం ఉదయాన్నే. రిసెప్షన్ అదే హాల్లో, అదే రోజు.</p>
+    <p class="te te-line" lang="te">ముహూర్తం ఉదయాన్నే. రిసెప్షన్ అదే హాల్లో, అదే రోజు.</p>
     <p class="en-line">Muhurtham in the morning. Reception in the same hall, the same day.</p>
     <p class="scroll-cue"><i></i>Scroll</p>
   </div>
@@ -319,23 +361,23 @@ input::placeholder{color:rgba(var(--ink-rgb),.46)}
 
 <section class="sec" id="dates">
   <div class="wrap">
-    <p class="label">ముహూర్తాలు · Muhurtham dates</p>
+    <p class="label"><span class="te" lang="te">ముహూర్తాలు</span> · Muhurtham dates</p>
     <h2>Four dates this season.</h2>
     <ol class="dates">
       <li>
-        <span class="te">పరాభవ నామ సంవత్సరం · పుష్య మాసం · శుక్లపక్షం · ఏకాదశి · మంగళవారం · ఉదయం 7:49</span>
+        <span class="te" lang="te">పరాభవ నామ సంవత్సరం · పుష్య మాసం · శుక్లపక్షం · ఏకాదశి · మంగళవారం · ఉదయం 7:49</span>
         <span class="en"><b>19 January 2027, Tuesday</b> · 7:49 AM, at the close of Ekadashi</span>
       </li>
       <li>
-        <span class="te">పరాభవ నామ సంవత్సరం · పుష్య మాసం · శుక్లపక్షం · త్రయోదశి · బుధవారం · ఉదయం 6:50 నుంచి సాయంత్రం 4:17 వరకు</span>
+        <span class="te" lang="te">పరాభవ నామ సంవత్సరం · పుష్య మాసం · శుక్లపక్షం · త్రయోదశి · బుధవారం · ఉదయం 6:50 నుంచి సాయంత్రం 4:17 వరకు</span>
         <span class="en"><b>20 January 2027, Wednesday</b> · 6:50 AM to 4:17 PM, sunrise to the close of Mrigashira</span>
       </li>
       <li>
-        <span class="te">పరాభవ నామ సంవత్సరం · మాఘ మాసం · శుక్లపక్షం · చవితి · బుధవారం · ఉదయం 6:45 నుంచి మధ్యాహ్నం 2:45 వరకు</span>
+        <span class="te" lang="te">పరాభవ నామ సంవత్సరం · మాఘ మాసం · శుక్లపక్షం · చవితి · బుధవారం · ఉదయం 6:45 నుంచి మధ్యాహ్నం 2:45 వరకు</span>
         <span class="en"><b>10 February 2027, Wednesday</b> · 6:45 AM to 2:45 PM, sunrise to the close of Vanija</span>
       </li>
       <li>
-        <span class="te">పరాభవ నామ సంవత్సరం · మాఘ మాసం · శుక్లపక్షం · నవమి · సోమవారం · ఉదయం 6:43 నుంచి మధ్యాహ్నం 12:33 వరకు</span>
+        <span class="te" lang="te">పరాభవ నామ సంవత్సరం · మాఘ మాసం · శుక్లపక్షం · నవమి · సోమవారం · ఉదయం 6:43 నుంచి మధ్యాహ్నం 12:33 వరకు</span>
         <span class="en"><b>15 February 2027, Monday</b> · 6:43 AM to 12:33 PM, sunrise to the close of Indra yoga</span>
       </li>
     </ol>
@@ -345,34 +387,34 @@ input::placeholder{color:rgba(var(--ink-rgb),.46)}
 
 <section class="sec sec--dark" id="morning">
   <div class="wrap">
-    <p class="label">ఉదయం · The morning</p>
-    <p class="four">Three of these muhurthams begin before <em>6:45 in the morning</em>. By four, the hall is lit, the generator is running and the tea is poured.</p>
+    <p class="label"><span class="te" lang="te">ఉదయం</span> · The morning</p>
+    <p class="four">Three of these four muhurthams begin at <em>6:50 or earlier</em>. By four, the hall is lit, the generator is running and the tea is poured.</p>
     <ol class="runs">
       <li>
         <span class="t">Pellikuthuru</span>
-        <div><h3 class="te">పెళ్లికూతురు</h3><p>The bride is dressed in the room behind the mandap. Doors closed, family only, the hall kept quiet.</p></div>
+        <div><h3 class="te" lang="te">పెళ్లికూతురు</h3><p>The bride is dressed in the room behind the mandap. Doors closed, family only, the hall kept quiet.</p></div>
       </li>
       <li>
         <span class="t">Snathakam</span>
-        <div><h3 class="te">స్నాతకం</h3><p>The groom’s side is seated by now. The mandap is lit, the priest has the names written down, and the aisle is kept clear.</p></div>
+        <div><h3 class="te" lang="te">స్నాతకం</h3><p>The groom’s side is seated by now. The mandap is lit, the priest has the names written down, and the aisle is kept clear.</p></div>
       </li>
       <li>
         <span class="t">Sumuhurtham</span>
-        <div><h3 class="te">జీలకర్ర బెల్లం</h3><p>Both hands over both heads, at the minute the purohit gives. The mandap is raised, so the last row watches the knot being tied instead of hearing about it.</p></div>
+        <div><h3 class="te" lang="te">జీలకర్ర బెల్లం</h3><p>Both hands over both heads, at the minute the purohit gives. The mandap is raised, so the last row watches the knot being tied instead of hearing about it.</p></div>
       </li>
       <li>
         <span class="t">Talambralu</span>
-        <div><h3 class="te">తలంబ్రాలు</h3><p>The hall fills and this is the loudest it gets. Aisles stay clear, the photographer has the two corners he asked for.</p></div>
+        <div><h3 class="te" lang="te">తలంబ్రాలు</h3><p>The hall fills and this is the loudest it gets. Aisles stay clear, the photographer has the two corners he asked for.</p></div>
       </li>
       <li>
         <span class="t">Reception</span>
-        <div><h3 class="te">రిసెప్షన్</h3><p>Tables come in while the mandap comes down. Same floor, same day, one set of contractors, no second venue for the evening.</p></div>
+        <div><h3 class="te" lang="te">రిసెప్షన్</h3><p>Tables come in while the mandap comes down. Same floor, same day, one set of contractors, no second venue for the evening.</p></div>
       </li>
     </ol>
   </div>
 </section>
 
-<figure class="bleed">
+<figure class="bleed bleed--col">
   <div class="ph">
     <picture>
       <source media="(max-width:700px)" srcset="floor-485.webp" width="485" height="400">
@@ -384,12 +426,12 @@ input::placeholder{color:rgba(var(--ink-rgb),.46)}
 
 <section class="sec" id="hall">
   <div class="wrap">
-    <p class="label">హాల్ · The hall</p>
-    <h2>One hall. No second floor, no screen.</h2>
-    <p class="lede">A thousand seated, fifteen hundred floating, all of it in one room. The mandap sits raised at one end, so the last row still sees it. No second hall and no screen: nobody at your wedding watches it from another room.</p>
+    <p class="label"><span class="te" lang="te">హాల్</span> · The hall</p>
+    <h2>One hall. No second floor.</h2>
+    <p class="lede">A thousand seated, fifteen hundred floating, all of it in one room. The mandap sits raised at one end, so the last row still sees it. No second hall: nobody at your wedding watches it from another room.</p>
     <p class="lede">The function hall and the dining hall are on the same floor, which is why a thousand people can move to lunch and back without a staircase in the middle of it.</p>
     <ul class="list" style="margin-top:28px">
-      <li><span><b>Handover.</b> The hall is yours from ⟨handover time⟩ and clears at ⟨clear-out time⟩. One function a day, so the morning is not shared with anyone else’s.</span></li>
+      <li hidden><span><b>Handover.</b> The hall is yours from ⟨handover time⟩ and clears at ⟨clear-out time⟩. One function a day, so the morning is not shared with anyone else’s.</span></li>
       <li><span><b>Sightlines.</b> The mandap is raised and the seating is stepped. From the last row the knot is visible, not just audible.</span></li>
       <li><span><b>Power.</b> Generator backup for the whole hall, so a cut in the middle of the muhurtham does not stop it.</span></li>
     </ul>
@@ -398,7 +440,7 @@ input::placeholder{color:rgba(var(--ink-rgb),.46)}
 
 <section class="sec sec--tight" id="rooms">
   <div class="wrap">
-    <p class="label">గదులు · Rooms</p>
+    <p class="label"><span class="te" lang="te">గదులు</span> · Rooms</p>
     <h2>Eight rooms, on the same floor as the hall.</h2>
     <p class="lede">Two of them are air conditioned. Each has a locker. The bridal room is one of the eight, not a curtained corner of the hall.</p>
     <div class="rooms">
@@ -412,7 +454,7 @@ input::placeholder{color:rgba(var(--ink-rgb),.46)}
 
 <section class="sec" id="rent">
   <div class="wrap">
-    <p class="label">అద్దె · What the rent covers</p>
+    <p class="label"><span class="te" lang="te">అద్దె</span> · What the rent covers</p>
     <h2>What the day includes, and what it does not.</h2>
     <div class="cols">
       <div>
@@ -433,7 +475,7 @@ input::placeholder{color:rgba(var(--ink-rgb),.46)}
           <li><span>Decoration. The hall’s own decorator does the mandap and the reception; outside decorators are not allowed</span></li>
           <li><span>Catering. Outside food is allowed, and the kitchen takes it</span></li>
           <li><span>DJ and sound beyond the house system</span></li>
-          <li><span>Extra hours past ⟨clear-out time⟩</span></li>
+          <li hidden><span>Extra hours past ⟨clear-out time⟩</span></li>
           <li><span>Diesel for the generator, if it runs for long</span></li>
         </ul>
       </div>
@@ -443,23 +485,23 @@ input::placeholder{color:rgba(var(--ink-rgb),.46)}
 
 <section class="sec sec--tight" id="rules">
   <div class="wrap">
-    <p class="label">నియమాలు · House rules</p>
+    <p class="label"><span class="te" lang="te">నియమాలు</span> · House rules</p>
     <h2>Stated once, plainly.</h2>
     <ul class="list">
       <li><span><b>Outside decorators:</b> not allowed. The hall’s decorator handles the mandap and the reception, and quotes you directly.</span></li>
       <li><span><b>Outside food:</b> allowed. The dining hall is on the same floor and seats 500 at a turn.</span></li>
-      <li><span><b>Music:</b> stops at ⟨time⟩.</span></li>
-      <li><span><b>Cooking on site:</b> ⟨yes or no, and where⟩.</span></li>
-      <li><span><b>Functions a day:</b> ⟨one, or more — for the owner to confirm⟩.</span></li>
+      <li hidden><span><b>Music:</b> stops at ⟨time⟩.</span></li>
+      <li hidden><span><b>Cooking on site:</b> ⟨yes or no, and where⟩.</span></li>
+      <li hidden><span><b>Functions a day:</b> ⟨one, or more — for the owner to confirm⟩.</span></li>
       <li><span><b>Advance:</b> 50% on booking, 40% on the date, 10% after the event.</span></li>
       <li><span><b>Cancellation:</b> the advance is not refundable.</span></li>
     </ul>
   </div>
 </section>
 
-<section class="sec" id="owner">
+<section class="sec" id="owner" hidden>
   <div class="wrap">
-    <p class="label">యజమాని · The owner</p>
+    <p class="label"><span class="te" lang="te">యజమాని</span> · The owner</p>
     <h2>You will deal with one person.</h2>
     <div class="owner">
       <div class="owner-ph">Owner’s photograph</div>
@@ -473,7 +515,7 @@ input::placeholder{color:rgba(var(--ink-rgb),.46)}
 
 <section class="sec sec--tight" id="photos">
   <div class="wrap">
-    <p class="label">ఫోటోలు · Photographs</p>
+    <p class="label"><span class="te" lang="te">ఫోటోలు</span> · Photographs</p>
     <h2>The hall, in the order you would walk it.</h2>
   </div>
   <div class="gal">
@@ -503,7 +545,7 @@ input::placeholder{color:rgba(var(--ink-rgb),.46)}
 
 <section class="sec sec--dark" id="find">
   <div class="wrap">
-    <p class="label">చిరునామా · Find us</p>
+    <p class="label"><span class="te" lang="te">చిరునామా</span> · Find us</p>
     <h2>Armoor Road, Kanteshwar.</h2>
     <div class="cols">
       <div>
@@ -526,20 +568,20 @@ input::placeholder{color:rgba(var(--ink-rgb),.46)}
 
 <section class="sec" id="check">
   <div class="wrap">
-    <p class="label">తేదీ · Check a date</p>
+    <p class="label"><span class="te" lang="te">తేదీ</span> · Check a date</p>
     <h2>Tell us the date and the count.</h2>
     <p class="lede" style="margin-bottom:26px">Two lines, then it opens WhatsApp with the message already written. Or call the hall on +91 94407 52808.</p>
     <div class="pair">
       <div class="field">
         <label for="d">Muhurtham date</label>
-        <input id="d" type="text" inputmode="numeric" placeholder="dd/mm/yyyy" autocomplete="off">
+        <input id="d" type="date" autocomplete="off">
       </div>
       <div class="field">
         <label for="g">Guests</label>
         <input id="g" type="text" inputmode="numeric" placeholder="600" autocomplete="off">
       </div>
     </div>
-    <p><a class="cta cta--fill" id="wa" href="https://wa.me/919440752808?text=Namaste%2C%20muhurtham%20on%20%5Bdate%5D%2C%20about%20%5Bn%5D%20guests" rel="noopener">WhatsApp the hall</a></p>
+    <p><a class="cta cta--fill" id="wa" href="https://wa.me/919440752808?text=Namaste%2C%20I%20would%20like%20to%20check%20a%20date%20and%20the%20rate%20at%20the%20hall." rel="noopener">WhatsApp the hall</a></p>
   </div>
 </section>
 
@@ -558,7 +600,7 @@ input::placeholder{color:rgba(var(--ink-rgb),.46)}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.5 3 3.9 3.4 3.5 4 3.5h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.2 1.7z"/></svg>
     Call
   </a>
-  <a class="wa" id="wa2" href="https://wa.me/919440752808?text=Namaste%2C%20muhurtham%20on%20%5Bdate%5D%2C%20about%20%5Bn%5D%20guests" rel="noopener" aria-label="WhatsApp the hall">
+  <a class="wa" id="wa2" href="https://wa.me/919440752808?text=Namaste%2C%20I%20would%20like%20to%20check%20a%20date%20and%20the%20rate%20at%20the%20hall." rel="noopener" aria-label="WhatsApp the hall">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.2-.2-.2-.4-.2h-.5c-.2 0-.4.1-.6.3-.6.7-.8 1.5-.6 2.4.4 1.6 1.5 3 2.9 4 1.1.8 2.3 1.2 3.4 1.2.7 0 1.3-.3 1.7-.8.2-.3.3-.6.2-.9l-.2-.2z"/></svg>
     WhatsApp
   </a>
@@ -590,16 +632,47 @@ input::placeholder{color:rgba(var(--ink-rgb),.46)}
     Array.prototype.forEach.call(d.querySelectorAll('.reveal'),function(el){io.observe(el);});
   }
 
+  function fmtDate(v){
+    if(!v) return '';
+    var p=v.split('-');
+    return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:v;
+  }
   function link(){
     var dt=d.getElementById('d'), g=d.getElementById('g');
-    var date=dt&&dt.value.trim()?dt.value.trim():'[date]';
-    var n=g&&g.value.trim()?g.value.trim():'[n]';
-    var msg='Namaste, muhurtham on '+date+', about '+n+' guests';
+    var date=dt?fmtDate(dt.value):'';
+    var n=g?g.value.replace(/[^0-9]/g,''):'';
+    var msg;
+    if(date&&n){ msg='Namaste, muhurtham on '+date+', about '+n+' guests. Could you confirm the date and the rate?'; }
+    else if(date){ msg='Namaste, muhurtham on '+date+'. Could you check availability and the rate?'; }
+    else if(n){ msg='Namaste, about '+n+' guests. Could you check a date and the rate?'; }
+    else { msg='Namaste, I would like to check a date and the rate at the hall.'; }
     var href='https://wa.me/919440752808?text='+encodeURIComponent(msg);
     ['wa','wa2'].forEach(function(id){var a=d.getElementById(id);if(a)a.href=href;});
   }
   ['d','g'].forEach(function(id){var el=d.getElementById(id);if(el){el.addEventListener('input',link);el.addEventListener('change',link);}});
   link();
+
+  var menuBtn=d.getElementById('menuBtn'), navList=d.getElementById('navlist');
+  function closeMenu(){
+    if(!nav||!menuBtn) return;
+    nav.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded','false');
+    menuBtn.setAttribute('aria-label','Open menu');
+  }
+  if(nav&&menuBtn){
+    menuBtn.addEventListener('click',function(){
+      var open=nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded',open?'true':'false');
+      menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');
+    });
+    if(navList){
+      Array.prototype.forEach.call(navList.querySelectorAll('a'),function(a){a.addEventListener('click',closeMenu);});
+    }
+    d.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&nav.classList.contains('open')){ closeMenu(); menuBtn.focus(); }
+    });
+    window.addEventListener('resize',function(){ if(window.innerWidth>=900) closeMenu(); },{passive:true});
+  }
 })();
 </script>
 </body>
