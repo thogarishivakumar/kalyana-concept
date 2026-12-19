@@ -161,6 +161,28 @@
     barObserver.observe(bookSection);
   }
 
+  /* ---------- the bar steps out of the way while you read ----------
+     Padding only guarantees a section's ends; he will screenshot a
+     mid-scroll position, so the bar itself gets out of the way: hidden
+     while you scroll down, back the moment you scroll up. */
+  var lastY = window.scrollY || 0;
+  var barTick = false;
+  function barScroll() {
+    var y = window.scrollY || 0;
+    var dy = y - lastY;
+    if (dy > 6) {
+      if (y > 120) doc.body.classList.add('bar-hidden');
+      lastY = y;
+    } else if (dy < -6) {
+      doc.body.classList.remove('bar-hidden');
+      lastY = y;
+    }
+    barTick = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!barTick) { barTick = true; window.requestAnimationFrame(barScroll); }
+  }, { passive: true });
+
   /* ---------- gentle reveal ----------
      This only adds a class. The movement itself is a CSS view() timeline,
      so nothing is ever hidden when JS, the browser or the reader's motion
