@@ -41,7 +41,7 @@
      which is why each one says what it shows. */
   var FRAMES = [
     { base: 'img/m3', wide: 1400, move: 'lift',
-      note: 'The hall set and empty, chairs out, before the guests.' },
+      note: 'The balcony side, the chairs set and empty.' },
     { base: 'img/m2', wide: 1400, move: 'drift',
       note: 'The room from the back, the red aisle running to the stage.' },
     { base: 'img/m1', wide: 1400, move: 'rise',
@@ -101,6 +101,7 @@
          bottom edge; bias the crop upward so the stage and the ceiling
          carry the frame instead */
       if (f.move === 'drift') layer.style.setProperty('--frame-y', '32%');
+      if (f.move === 'lift') layer.style.setProperty('--frame-y', '72%');
       if (f.move === 'rise') layer.style.setProperty('--frame-y', '44%');
       var img = doc.createElement('img');
       img.alt = '';
