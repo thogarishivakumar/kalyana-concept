@@ -910,28 +910,23 @@ body.book-visible .callbar {
   background: var(--tint);
   isolation: isolate;
 }
-.portal-frame > img {
+.portal-stage {
+  position: relative;
+  width: 100%;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.portal-stage > img {
   border: 0;
   transform-origin: 50% 55%;
   will-change: transform;
-  /* the plate sits a touch soft, so the arch in front of it reads as depth
-     of field rather than a second copy of itself */
-  filter: blur(0.7px) saturate(1.02);
 }
-.portal-arch,
 .portal-haze,
 .portal-motes {
   position: absolute;
   inset: 0;
   pointer-events: none;
-}
-.portal-arch {
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  transform-origin: 50% 55%;
-  will-change: transform;
-  /* the cut-out arch reads as a lit surface, not a sticker */
-  filter: drop-shadow(0 7px 13px rgba(58, 16, 24, 0.20));
 }
 .portal-haze {
   background:
