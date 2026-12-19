@@ -849,7 +849,13 @@ body.book-visible .callbar {
 @media (max-width: 430px) {
   .wordmark-name { font-size: 0.95rem; }
   .wordmark-place { font-size: 8.5px; letter-spacing: 0.18em; }
-  .motion-toggle { padding: 0 12px; }
+  .motion-toggle {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+    border-color: transparent;
+  }
+  .motion-toggle:hover { border-color: var(--rule); }
   .motion-toggle-label {
     position: absolute;
     width: 1px; height: 1px;
@@ -857,4 +863,100 @@ body.book-visible .callbar {
     clip-path: inset(50%);
     white-space: nowrap;
   }
+  /* a switch, not a dot: the shape alone says "toggle" at phone width */
+  .motion-toggle-dot {
+    position: relative;
+    width: 28px;
+    height: 16px;
+    border-radius: 999px;
+    background: var(--wine);
+    box-shadow: inset 0 0 0 1px var(--wine);
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .motion-toggle-dot::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 14px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #fff;
+    transition: left 0.2s ease, background 0.2s ease;
+  }
+  html[data-motion="off"] .motion-toggle-dot {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--muted);
+  }
+  html[data-motion="off"] .motion-toggle-dot::after {
+    left: 2px;
+    background: var(--muted);
+  }
+}
+
+/* small phones: the 44px switch costs the wordmark a line, so trim the name */
+@media (max-width: 360px) {
+  .wordmark-name { font-size: 0.85rem; }
+}
+
+/* ---------- act one: the arch as a depth portal ----------
+   Everything below only exists once js/portal.js has wrapped the
+   photograph. With JS off there is no .portal-frame and the hero
+   is exactly the flat figure it was. */
+.portal-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--tint);
+  isolation: isolate;
+}
+.portal-frame > img {
+  border: 0;
+  transform-origin: 50% 55%;
+  will-change: transform;
+  /* the plate sits a touch soft, so the arch in front of it reads as depth
+     of field rather than a second copy of itself */
+  filter: blur(0.7px) saturate(1.02);
+}
+.portal-arch,
+.portal-haze,
+.portal-motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.portal-arch {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  transform-origin: 50% 55%;
+  will-change: transform;
+  /* the cut-out arch reads as a lit surface, not a sticker */
+  filter: drop-shadow(0 7px 13px rgba(58, 16, 24, 0.20));
+}
+.portal-haze {
+  background:
+    radial-gradient(60% 52% at 74% 16%, rgba(255, 244, 222, 0.55), rgba(255, 244, 222, 0) 70%),
+    radial-gradient(90% 70% at 20% 92%, rgba(109, 26, 36, 0.10), rgba(109, 26, 36, 0) 65%);
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+.portal-motes { overflow: hidden; }
+.portal-motes i {
+  position: absolute;
+  width: var(--s, 2px);
+  height: var(--s, 2px);
+  border-radius: 50%;
+  background: rgba(255, 250, 236, 0.72);
+  box-shadow: 0 0 5px 1px rgba(255, 244, 220, 0.32);
+  animation: portal-drift var(--d, 16s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes portal-drift {
+  0%   { transform: translate3d(0, 12px, 0) scale(0.85); opacity: 0; }
+  12%  { opacity: 0.85; }
+  70%  { opacity: 0.55; }
+  100% { transform: translate3d(var(--drift, 8px), -46px, 0) scale(1.1); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-motes i { animation: none; opacity: 0.35; }
 }
