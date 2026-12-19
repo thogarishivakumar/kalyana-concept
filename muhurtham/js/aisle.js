@@ -40,15 +40,16 @@
      Google listing; none of them is a photograph of the ritual itself,
      which is why each one says what it shows. */
   var FRAMES = [
-    { base: 'img/m3', wide: 1400, move: 'lift',
-      note: 'The balcony side, looking down the hall.' },
-    { base: 'img/m2', wide: 1400, move: 'drift',
-      note: 'The room from the back, the red carpet up to the stage.' },
-    { base: 'img/m1', wide: 1400, move: 'rise',
+    { base: 'img/p12c', wide: 1600, move: 'lift',
+      note: 'The way in, dressed in white drapes and red paper flowers.' },
+    { panel: true, move: 'drift',
+      foot: 'Ask the hall to show you the mandap dressed for a Snathakam when you visit.',
+      note: null },
+    { base: 'img/m1', wide: 1600, move: 'rise',
       note: 'The chairs out on the green carpet, guests finding their places.' },
-    { base: 'img/aisle', wide: 1200, move: 'settle',
+    { base: 'img/aisle', wide: 1600, move: 'settle',
       note: 'The aisle, the red carpet running to the mandap.' },
-    { base: 'img/m5', wide: 1400, move: 'open',
+    { base: 'img/m5', wide: 1600, move: 'open',
       note: 'The floral mandap, lit.' }
   ];
 
@@ -100,6 +101,46 @@
          carry the frame instead */
       if (f.move === 'drift') layer.style.setProperty('--frame-y', '32%');
       if (f.move === 'rise') layer.style.setProperty('--frame-y', '44%');
+      if (f.panel) {
+        layer.classList.add('aisle-photo--panel');
+        /* there is no photograph of this moment, so the slot is a plate:
+           one hairline-framed card, ink on paper, paper as its margin.
+           The name, the copy and the invitation are read off the same
+           list the other four frames use, so the words live in one place. */
+        var src = items[i] || {};
+        var srcType = src.querySelector && src.querySelector('.moment-type h3');
+        var srcTe = src.querySelector && src.querySelector('.moment-type h4');
+        var srcCopy = src.querySelector && src.querySelector('.moment-copy');
+        var plate = doc.createElement('div');
+        plate.className = 'aisle-plate';
+        if (srcType) {
+          var pl3 = doc.createElement('h3');
+          pl3.textContent = srcType.textContent;
+          plate.appendChild(pl3);
+        }
+        if (srcTe) {
+          var pl4 = doc.createElement('p');
+          pl4.className = 'plate-te';
+          pl4.lang = 'te';
+          pl4.textContent = srcTe.textContent;
+          plate.appendChild(pl4);
+        }
+        if (srcCopy) {
+          var plCopy = doc.createElement('p');
+          plCopy.className = 'plate-copy';
+          plCopy.textContent = srcCopy.textContent;
+          plate.appendChild(plCopy);
+        }
+        if (f.foot) {
+          var foot = doc.createElement('p');
+          foot.className = 'plate-foot';
+          foot.textContent = f.foot;
+          plate.appendChild(foot);
+        }
+        layer.appendChild(plate);
+        scene.appendChild(layer);
+        return layer;
+      }
       var img = doc.createElement('img');
       img.alt = '';
       img.decoding = 'async';
@@ -153,11 +194,12 @@
       ledeCopy.textContent = lede.textContent;
       head.appendChild(ledeCopy);
 
-      /* the times are the only fact in this act, so a phone keeps the first
-         sentence of the lede and drops the rest */
+      /* one sentence at both widths. The phone used to keep only the first
+         sentence, which meant two texts to maintain and to get out of step;
+         it wraps instead now. */
       var times = doc.createElement('p');
       times.className = 'aisle-times';
-      times.textContent = lede.textContent.split('. ')[0] + '.';
+      times.textContent = lede.textContent; /* one sentence at both widths */
       head.appendChild(times);
 
     }
@@ -168,13 +210,34 @@
     steps.setAttribute('aria-hidden', 'true');
     items.forEach(function (li, i) {
       var copyEl = li.querySelector('.moment-copy');
-      if (copyEl && FRAMES[i]) {
+      if (copyEl && FRAMES[i] && FRAMES[i].note) {
         var pn = doc.createElement('p');
         pn.className = 'moment-photo-note';
         pn.textContent = 'The hall itself: ' + FRAMES[i].note;
         copyEl.appendChild(pn);
       }
       var h3 = li.querySelector('.moment-type h3');
+      /* the name travels into the copy card, so it always sits on the
+         card's own ground and never on whatever the photograph does there */
+      if (copyEl && h3) {
+        var nm = doc.createElement('div');
+        nm.className = 'moment-name';
+        var nm3 = doc.createElement('h3');
+        nm3.className = 'moment-name-title';
+        nm3.textContent = h3.textContent;
+        nm.appendChild(nm3);
+        var h4 = li.querySelector('.moment-type h4');
+        if (h4) {
+          var nm4 = doc.createElement('p');
+          nm4.className = 'moment-name-te';
+          nm4.lang = 'te';
+          nm4.textContent = h4.textContent;
+          nm.appendChild(nm4);
+        }
+        copyEl.insertBefore(nm, copyEl.firstChild);
+      }
+      /* the plate carries its own copy, so this slot's card stands down */
+      if (FRAMES[i] && FRAMES[i].panel) li.classList.add('moment--plate');
       var step = doc.createElement('li');
       var name = doc.createElement('span');
       name.className = 'aisle-step-name';
@@ -213,6 +276,10 @@
       if (p.copy) p.copy.style.transform = '';
       if (p.li) p.li.style.cssText = '';
     });
+    var drop = section.querySelectorAll('.moment-name');
+    for (var d = 0; d < drop.length; d++) drop[d].parentNode.removeChild(drop[d]);
+    var plates = section.querySelectorAll('.moment--plate');
+    for (var q = 0; q < plates.length; q++) plates[q].classList.remove('moment--plate');
   }
 
   function paint() {
@@ -273,6 +340,17 @@
     /* each moment passes through the frame, far to near */
     var activeIndex = clamp(Math.round(p * n - 0.5), 0, n - 1);
 
+    var onPanel = !!(FRAMES[activeIndex] && FRAMES[activeIndex].panel);
+    if (track) track.classList.toggle('is-panel', onPanel);
+    /* the lede explains the act, not the moment: it rides the first frame
+       only, where it introduces the act, and leaves the other four alone */
+    if (track) track.classList.toggle('is-intro', activeIndex === 0);
+    if (onPanel) {
+      /* a paper page is not a photograph: no tint over it */
+      scrim.style.opacity = '0';
+      warm.style.opacity = '0';
+      dusk.style.opacity = '0';
+    }
     if (steps) {
       [].slice.call(steps.children).forEach(function (el, i) {
         el.classList.toggle('is-on', i === activeIndex);
