@@ -345,6 +345,18 @@
     /* the lede explains the act, not the moment: it rides the first frame
        only, where it introduces the act, and leaves the other four alone */
     if (track) track.classList.toggle('is-intro', activeIndex === 0);
+    /* at phone width the stepper row sits under the head block, and the head
+       block changes height when the lede is present. Measure it instead of
+       pinning a number: a fixed 238px put the dots on top of the last line of
+       the lede on the first frame, where the lede is at its longest. */
+    if (pin) {
+      var headEl = pin.querySelector('.aisle-head');
+      if (headEl) {
+        var pr = pin.getBoundingClientRect();
+        var hr = headEl.getBoundingClientRect();
+        pin.style.setProperty('--head-bottom', Math.round(hr.bottom - pr.top) + 'px');
+      }
+    }
     if (onPanel) {
       /* a paper page is not a photograph: no tint over it */
       scrim.style.opacity = '0';
