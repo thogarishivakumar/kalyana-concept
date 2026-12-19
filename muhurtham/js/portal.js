@@ -16,6 +16,7 @@
   if (!img) return;
 
   var frame = null;
+  var stage = null;
   var layers = null;
   var raf = 0;
   var visible = true;
@@ -23,39 +24,27 @@
   var current = { x: 0, y: 0 };
   var active = false;
 
-  var SIZES = [420, 640, 900];
-
   function motionOn() {
     if (root.getAttribute('data-motion') === 'off') return false;
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
-
-  function pickSize() {
-    var css = frame.clientWidth || 900;
-    var need = css * Math.min(window.devicePixelRatio || 1, 2);
-    for (var i = 0; i < SIZES.length; i++) {
-      if (SIZES[i] >= need) return SIZES[i];
-    }
-    return SIZES[SIZES.length - 1];
-  }
-
-  function archUrl() {
-    return 'img/portal-arch-' + pickSize() + '.webp';
   }
 
   function build() {
     if (frame) return;
     frame = doc.createElement('div');
     frame.className = 'portal-frame';
+    stage = doc.createElement('div');
+    stage.className = 'portal-stage';
     img.parentNode.insertBefore(frame, img);
-    frame.appendChild(img);
+    frame.appendChild(stage);
+    stage.appendChild(img);
 
     layers = {};
-    ['arch', 'haze', 'motes'].forEach(function (name) {
+    ['haze', 'motes'].forEach(function (name) {
       var el = doc.createElement('div');
       el.className = 'portal-' + name;
       el.setAttribute('aria-hidden', 'true');
-      frame.appendChild(el);
+      stage.appendChild(el);
       layers[name] = el;
     });
 
@@ -81,6 +70,7 @@
     frame.parentNode.insertBefore(img, frame);
     frame.parentNode.removeChild(frame);
     frame = null;
+    stage = null;
     layers = null;
     current.x = current.y = target.x = target.y = 0;
     img.style.transform = '';
@@ -95,16 +85,17 @@
     if (settled) { current.x = target.x; current.y = target.y; }
 
     var coarse = window.matchMedia('(pointer: coarse)').matches;
-    var amp = coarse ? 3 : 4.6;
-    var ax = (current.x * amp).toFixed(2);
-    var ay = (current.y * amp * 0.72).toFixed(2);
-    var fx = (current.x * amp * 1.7).toFixed(2);
-    var fy = (current.y * amp * 1.9 * 0.72).toFixed(2);
+    var tilt = coarse ? 0.9 : 1.5;
+    var drift = coarse ? 6 : 9;
 
-    img.style.transform = 'translate3d(' + ax + 'px,' + ay + 'px,0) scale(1.075)';
-    layers.arch.style.transform = 'translate3d(' + fx + 'px,' + fy + 'px,0) scale(1.075)';
-    layers.haze.style.transform = 'translate3d(' + (-current.x * 4).toFixed(2) + 'px,' +
-      (-current.y * 3).toFixed(2) + 'px,0) scale(1.06)';
+    /* one sharp photograph, tilted a degree or two like a head turning,
+       with the haze and the motes moving against it */
+    stage.style.transform = 'perspective(1100px) rotateY(' + (-current.x * tilt).toFixed(2) +
+      'deg) rotateX(' + (current.y * tilt).toFixed(2) + 'deg) scale(1.15)';
+    img.style.transform = 'translate3d(' + (current.x * -1.2).toFixed(2) + 'px,' +
+      (current.y * -1.2).toFixed(2) + 'px,0)';
+    layers.haze.style.transform = 'translate3d(' + (-current.x * drift).toFixed(2) + 'px,' +
+      (-current.y * drift * 0.8).toFixed(2) + 'px,0)';
 
     if (!settled) raf = window.requestAnimationFrame(paint);
   }
@@ -142,14 +133,8 @@
   }
   function onUp() { dragging = false; onLeave(); }
 
-  function setArch() {
-    if (!layers) return;
-    layers.arch.style.backgroundImage = 'url("' + archUrl() + '")';
-  }
-
   function enable() {
     build();
-    setArch();
     active = true;
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('pointerdown', onDown, { passive: true });
@@ -195,13 +180,6 @@
   if ('MutationObserver' in window) {
     new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-motion'] });
   }
-
-  var rt = 0;
-  window.addEventListener('resize', function () {
-    if (!layers) return;
-    window.clearTimeout(rt);
-    rt = window.setTimeout(setArch, 220);
-  });
 
   start();
 })();
