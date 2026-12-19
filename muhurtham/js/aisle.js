@@ -40,16 +40,16 @@
      Google listing; none of them is a photograph of the ritual itself,
      which is why each one says what it shows. */
   var FRAMES = [
-    { base: 'img/m3', wide: 1400, move: 'lift',
+    { base: 'img/m1', wide: 1400, move: 'lift',
+      note: 'The chairs out on the green carpet, the mandap at the far end.' },
+    { base: 'img/m3', wide: 1400, move: 'drift',
       note: 'The balcony side, looking down the hall.' },
-    { base: 'img/m2', wide: 1400, move: 'drift',
-      note: 'The room from the back, the red aisle running to the stage.' },
-    { base: 'img/m1', wide: 1400, move: 'rise',
-      note: 'The hall in use, guests seated, the aisle kept clear.' },
-    { base: 'img/aisle', wide: 1200, move: 'settle',
-      note: 'The aisle, with the hall full.' },
+    { base: 'img/aisle', wide: 1200, move: 'rise',
+      note: 'The aisle, the red carpet running to the mandap.' },
+    { base: 'img/m2', wide: 1400, move: 'settle',
+      note: 'The room from the back, the red carpet up to the stage.' },
     { base: 'img/m5', wide: 1400, move: 'open',
-      note: 'The floral mandap lit for the evening.' }
+      note: 'The mandap lit for the evening.' }
   ];
 
   var track = null;
@@ -176,7 +176,7 @@
       if (copyEl && FRAMES[i]) {
         var pn = doc.createElement('p');
         pn.className = 'moment-photo-note';
-        pn.textContent = 'Photograph, not the ceremony: ' + FRAMES[i].note;
+        pn.textContent = 'The hall itself: ' + FRAMES[i].note;
         copyEl.appendChild(pn);
       }
       var h3 = li.querySelector('.moment-type h3');
