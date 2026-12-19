@@ -581,6 +581,15 @@ html[data-motion="off"] .motion-toggle-dot {
 }
 .field input:focus { border-color: var(--wine); }
 .field input::placeholder { color: var(--muted); opacity: 1; }
+/* the date field's own dd/mm/yyyy text is drawn by the browser, not by a
+   placeholder, and its default grey is about 2.9:1 on this paper */
+.field input::-webkit-datetime-edit,
+.field input::-webkit-datetime-edit-fields-wrapper,
+.field input::-webkit-datetime-edit-text,
+.field input::-webkit-datetime-edit-month-field,
+.field input::-webkit-datetime-edit-day-field,
+.field input::-webkit-datetime-edit-year-field { color: var(--muted); }
+.field input::-webkit-calendar-picker-indicator { opacity: 0.7; }
 .btn-wa {
   display: grid;
   gap: 2px;
