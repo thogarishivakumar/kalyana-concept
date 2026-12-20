@@ -167,8 +167,19 @@
      while you scroll down, back the moment you scroll up. */
   var lastY = window.scrollY || 0;
   var barTick = false;
+  /* at rest at the top the bar sits over the price and the provenance line,
+     so it stays out of the way until the first screen has gone by */
+  function barTop() {
+    return (window.innerHeight || 0) * 0.75;
+  }
   function barScroll() {
     var y = window.scrollY || 0;
+    if (y < barTop()) {
+      doc.body.classList.add('bar-hidden');
+      lastY = y;
+      barTick = false;
+      return;
+    }
     var dy = y - lastY;
     if (dy > 6) {
       if (y > 120) doc.body.classList.add('bar-hidden');
@@ -182,6 +193,8 @@
   window.addEventListener('scroll', function () {
     if (!barTick) { barTick = true; window.requestAnimationFrame(barScroll); }
   }, { passive: true });
+  window.addEventListener('resize', function () { barScroll(); }, { passive: true });
+  barScroll();
 
   /* ---------- gentle reveal ----------
      This only adds a class. The movement itself is a CSS view() timeline,
