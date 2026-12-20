@@ -40,16 +40,16 @@
      Google listing; none of them is a photograph of the ritual itself,
      which is why each one says what it shows. */
   var FRAMES = [
-    { base: 'img/p12c', wide: 1600, move: 'lift',
+    { base: 'img/p12c', wide: 1920, move: 'lift',
       note: 'The way in, dressed in white drapes and red paper flowers.' },
     { panel: true, move: 'drift',
       foot: 'Ask the hall to show you the mandap dressed for a Snathakam when you visit.',
       note: null },
-    { base: 'img/m1', wide: 1600, move: 'rise',
+    { base: 'img/m1', wide: 1920, move: 'rise',
       note: 'The chairs out on the green carpet, guests finding their places.' },
-    { base: 'img/aisle', wide: 1600, move: 'settle',
+    { base: 'img/aisle', wide: 1920, move: 'settle',
       note: 'The aisle, the red carpet running to the mandap.' },
-    { base: 'img/m5', wide: 1600, move: 'open',
+    { base: 'img/m5', wide: 1920, move: 'open',
       note: 'The floral mandap, lit.' }
   ];
 
@@ -147,7 +147,10 @@
       img.loading = i < 2 ? 'eager' : 'lazy';
       /* one file per frame at the photograph's own width: the layer is
          capped at that width, so the browser never scales it up */
-      img.src = f.base + '-' + f.wide + '.webp';
+      img.srcset = f.base + '-1600.webp 1600w, ' + f.base + '-1920.webp 1920w, ' +
+        f.base + '-2560.webp 2560w';
+      img.sizes = 'min(100vw, ' + f.wide + 'px)';
+      img.src = f.base + '-1600.webp';
       layer.appendChild(img);
       scene.appendChild(layer);
       return layer;
@@ -210,7 +213,8 @@
     steps.setAttribute('aria-hidden', 'true');
     items.forEach(function (li, i) {
       var copyEl = li.querySelector('.moment-copy');
-      if (copyEl && FRAMES[i] && FRAMES[i].note) {
+      if (copyEl && FRAMES[i] && FRAMES[i].note &&
+          !copyEl.querySelector('.moment-photo-note')) {
         var pn = doc.createElement('p');
         pn.className = 'moment-photo-note';
         pn.textContent = 'The hall itself: ' + FRAMES[i].note;
@@ -278,6 +282,8 @@
     });
     var drop = section.querySelectorAll('.moment-name');
     for (var d = 0; d < drop.length; d++) drop[d].parentNode.removeChild(drop[d]);
+    var notes = section.querySelectorAll('.moment-photo-note');
+    for (var k = 0; k < notes.length; k++) notes[k].parentNode.removeChild(notes[k]);
     var plates = section.querySelectorAll('.moment--plate');
     for (var q = 0; q < plates.length; q++) plates[q].classList.remove('moment--plate');
   }

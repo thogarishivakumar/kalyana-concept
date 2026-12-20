@@ -9,7 +9,7 @@
 
   var doc = document;
   var root = doc.documentElement;
-  var hero = doc.querySelector('.hero-media');
+  var hero = doc.querySelector('.gate-media');
   if (!hero) return;
 
   var img = hero.querySelector('img');
