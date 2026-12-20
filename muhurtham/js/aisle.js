@@ -80,6 +80,19 @@
   function build() {
     if (track) return;
 
+    /* a page saved after the scripts ran carries a built track. Take the
+       moments list back out of it and drop it, rather than nesting a second
+       one inside the first and leaving 540vh of scroll behind. */
+    var stale = section.querySelector('.aisle-track');
+    if (stale) {
+      var inner = stale.querySelector('.moments');
+      if (inner) stale.parentNode.insertBefore(inner, stale);
+      stale.parentNode.removeChild(stale);
+      section.classList.remove('is-aisle', 'is-intro', 'is-panel');
+      section.style.height = '';
+      list.style.cssText = '';
+    }
+
     track = doc.createElement('div');
     track.className = 'aisle-track';
     pin = doc.createElement('div');
@@ -265,9 +278,12 @@
 
   function teardown() {
     if (!track) return;
-    section.classList.remove('is-aisle');
-    track.parentNode.insertBefore(list, track);
+    section.classList.remove('is-aisle', 'is-intro', 'is-panel');
+    /* the list goes back where it came from, as a direct child of the section */
+    if (list.parentNode !== section) section.insertBefore(list, track);
     track.parentNode.removeChild(track);
+    list.style.cssText = '';
+    section.style.height = '';
     track = null;
     pin = null;
     scrim = warm = dusk = null;

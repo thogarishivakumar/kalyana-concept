@@ -36,6 +36,9 @@
 
   function build() {
     if (frame) return;
+    /* a page saved after the scripts ran carries a built frame; adopt the
+       existing one rather than wrapping the photograph a second time */
+    if (hero.querySelector('.portal-frame')) return;
     frame = doc.createElement('div');
     frame.className = 'portal-frame';
     stage = doc.createElement('div');
