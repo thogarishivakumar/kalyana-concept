@@ -1,13 +1,6 @@
-/* ============================================================
-   Sri Laxmi Kalyana Mandapam — site
-   Layout and components for the flat, static page.
-   ============================================================ */
-
-.section,
-#top,
-.footer { scroll-margin-top: 76px; }
-
-/* ---------- concept strip ---------- */
+.section, #top, .footer {
+  scroll-margin-top: 76px;
+}
 .strip {
   background: var(--tint);
   color: var(--ink);
@@ -25,8 +18,6 @@
   font-size: 11px;
   text-transform: none;
 }
-
-/* ---------- masthead ---------- */
 .masthead {
   position: sticky;
   top: 0;
@@ -45,7 +36,6 @@
   gap: 6px 12px;
   position: relative;
 }
-
 .wordmark {
   grid-area: mark;
   display: flex;
@@ -68,7 +58,6 @@
   color: var(--muted);
   margin-top: 3px;
 }
-
 .masthead-actions {
   grid-area: actions;
   display: flex;
@@ -76,7 +65,6 @@
   gap: 8px;
   justify-self: end;
 }
-
 .motion-toggle {
   display: inline-flex;
   align-items: center;
@@ -104,7 +92,6 @@ html[data-motion="off"] .motion-toggle-dot {
   background: transparent;
   box-shadow: inset 0 0 0 1px var(--muted);
 }
-
 .nav-toggle {
   width: 44px;
   height: 44px;
@@ -115,28 +102,36 @@ html[data-motion="off"] .motion-toggle-dot {
   border-radius: 2px;
   cursor: pointer;
 }
-.nav-toggle-bars,
-.nav-toggle-bars::before,
-.nav-toggle-bars::after {
+.nav-toggle-bars, .nav-toggle-bars::before, .nav-toggle-bars::after {
   display: block;
   width: 18px;
   height: 1.5px;
   background: var(--ink);
   transition: transform 0.22s ease, opacity 0.22s ease;
 }
-.nav-toggle-bars { position: relative; }
-.nav-toggle-bars::before,
-.nav-toggle-bars::after {
+.nav-toggle-bars {
+  position: relative;
+}
+.nav-toggle-bars::before, .nav-toggle-bars::after {
   content: "";
   position: absolute;
   left: 0;
 }
-.nav-toggle-bars::before { top: -6px; }
-.nav-toggle-bars::after { top: 6px; }
-[aria-expanded="true"] .nav-toggle-bars { background: transparent; }
-[aria-expanded="true"] .nav-toggle-bars::before { transform: translateY(6px) rotate(45deg); }
-[aria-expanded="true"] .nav-toggle-bars::after { transform: translateY(-6px) rotate(-45deg); }
-
+.nav-toggle-bars::before {
+  top: -6px;
+}
+.nav-toggle-bars::after {
+  top: 6px;
+}
+[aria-expanded="true"] .nav-toggle-bars {
+  background: transparent;
+}
+[aria-expanded="true"] .nav-toggle-bars::before {
+  transform: translateY(6px) rotate(45deg);
+}
+[aria-expanded="true"] .nav-toggle-bars::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
 .site-nav {
   grid-area: nav;
   display: none;
@@ -151,7 +146,9 @@ html[data-motion="off"] .motion-toggle-dot {
   border-bottom: 1px solid var(--rule);
   padding: 6px var(--gutter) 18px;
 }
-.site-nav ul { display: block; }
+.site-nav ul {
+  display: block;
+}
 .site-nav a {
   display: flex;
   align-items: center;
@@ -164,7 +161,9 @@ html[data-motion="off"] .motion-toggle-dot {
   text-decoration: none;
   border-bottom: 1px solid var(--rule-soft);
 }
-.site-nav a:hover { color: var(--wine); }
+.site-nav a:hover {
+  color: var(--wine);
+}
 .site-nav .nav-cta {
   margin-top: 12px;
   border: 0;
@@ -173,11 +172,13 @@ html[data-motion="off"] .motion-toggle-dot {
   color: var(--paper);
   border-radius: 999px;
 }
-.site-nav .nav-cta:hover { background: var(--wine-deep); color: var(--paper); }
-
-/* ---------- hero ---------- */
-.hero { padding-top: clamp(20px, 4vw, 44px); }
-
+.site-nav .nav-cta:hover {
+  background: var(--wine-deep);
+  color: var(--paper);
+}
+.hero {
+  padding-top: 0;
+}
 .hero-grid {
   max-width: var(--wrap);
   margin-inline: auto;
@@ -185,8 +186,12 @@ html[data-motion="off"] .motion-toggle-dot {
   display: grid;
   gap: clamp(22px, 3vw, 40px);
 }
-.hero-copy { align-self: end; }
-.hero h1 { margin-top: 10px; }
+.hero-copy {
+  align-self: end;
+}
+.hero h1 {
+  margin-top: 10px;
+}
 .hero-te {
   margin: clamp(16px, 2.4vw, 26px) 0 0;
   color: var(--wine);
@@ -201,7 +206,9 @@ html[data-motion="off"] .motion-toggle-dot {
   line-height: 1.55;
   max-width: 34ch;
 }
-.hero-media { margin: 0; }
+.hero-media {
+  margin: 0;
+}
 .hero-media img {
   display: block;
   width: 100%;
@@ -216,8 +223,6 @@ html[data-motion="off"] .motion-toggle-dot {
   text-transform: uppercase;
   color: var(--muted);
 }
-
-/* ---------- facts strip ---------- */
 .facts {
   max-width: var(--wrap);
   margin: clamp(30px, 5vw, 56px) auto 0;
@@ -266,8 +271,6 @@ html[data-motion="off"] .motion-toggle-dot {
   color: var(--muted);
   max-width: 62ch;
 }
-
-/* ---------- section shell ---------- */
 .section {
   padding-block: var(--sect-y);
   padding-inline: max(var(--gutter), calc((100% - var(--wrap)) / 2));
@@ -277,9 +280,9 @@ html[data-motion="off"] .motion-toggle-dot {
   max-width: 66ch;
   margin-bottom: clamp(26px, 4vw, 46px);
 }
-.section-head .lede { margin-top: 18px; }
-
-/* ---------- dates ---------- */
+.section-head .lede {
+  margin-top: 18px;
+}
 .date-list {
   display: grid;
   grid-template-columns: 1fr;
@@ -288,7 +291,9 @@ html[data-motion="off"] .motion-toggle-dot {
   padding: 24px 0 26px;
   border-top: 1px solid var(--rule);
 }
-.date-list li:first-child { border-top-color: var(--brass); }
+.date-list li:first-child {
+  border-top-color: var(--brass);
+}
 .te-line {
   font-size: 13.5px;
   line-height: 1.9;
@@ -318,17 +323,21 @@ html[data-motion="off"] .motion-toggle-dot {
   color: var(--muted);
   line-height: 1.55;
 }
-.dates .fine { margin-top: clamp(26px, 4vw, 40px); }
-
-/* ---------- the morning ---------- */
-.moments { display: grid; }
+.dates .fine {
+  margin-top: clamp(26px, 4vw, 40px);
+}
+.moments {
+  display: grid;
+}
 .moment {
   display: grid;
   gap: 6px;
   padding: 26px 0;
   border-top: 1px solid var(--rule);
 }
-.moment:first-child { border-top-color: var(--brass); }
+.moment:first-child {
+  border-top-color: var(--brass);
+}
 .moment-num {
   font-family: var(--display);
   font-size: 13px;
@@ -336,7 +345,10 @@ html[data-motion="off"] .motion-toggle-dot {
   color: var(--brass-ink);
   font-variant-numeric: tabular-nums;
 }
-.moment h3 { font-size: var(--step-2); color: var(--ink); }
+.moment h3 {
+  font-size: var(--step-2);
+  color: var(--ink);
+}
 .moment h4 {
   font-family: var(--telugu);
   font-size: 1.0625rem;
@@ -351,11 +363,21 @@ html[data-motion="off"] .motion-toggle-dot {
   max-width: 56ch;
   margin-top: 4px;
 }
-
-/* ---------- the hall ---------- */
-.hall-body { display: grid; gap: clamp(28px, 4vw, 56px); }
-.hall-text p + p { margin-top: 18px; font-size: 15.5px; color: var(--ink); }
-.notes { margin: 0; display: grid; gap: 20px; align-content: start; }
+.hall-body {
+  display: grid;
+  gap: clamp(28px, 4vw, 56px);
+}
+.hall-text p + p {
+  margin-top: 18px;
+  font-size: 15.5px;
+  color: var(--ink);
+}
+.notes {
+  margin: 0;
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
 .notes > div {
   border-top: 1px solid var(--rule);
   padding-top: 14px;
@@ -374,9 +396,10 @@ html[data-motion="off"] .motion-toggle-dot {
   line-height: 1.6;
   color: var(--ink);
 }
-
-/* ---------- rooms ---------- */
-.rooms-body { display: grid; gap: clamp(24px, 4vw, 48px); }
+.rooms-body {
+  display: grid;
+  gap: clamp(24px, 4vw, 48px);
+}
 .stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -406,15 +429,18 @@ html[data-motion="off"] .motion-toggle-dot {
   color: var(--muted);
   line-height: 1.5;
 }
-
-/* ---------- rent ---------- */
-.rent-grid { display: grid; gap: clamp(28px, 4vw, 56px); }
+.rent-grid {
+  display: grid;
+  gap: clamp(28px, 4vw, 56px);
+}
 .rent-col h3 {
   font-size: var(--step-2);
   padding-bottom: 12px;
   border-bottom: 1px solid var(--brass);
 }
-.rent-col ul { margin-top: 6px; }
+.rent-col ul {
+  margin-top: 6px;
+}
 .rent-col li {
   position: relative;
   padding: 13px 0 13px 22px;
@@ -444,7 +470,10 @@ html[data-motion="off"] .motion-toggle-dot {
   border: 1px solid var(--rule);
   padding: clamp(22px, 4vw, 42px);
 }
-.plainly h3 { font-size: var(--step-2); margin-bottom: 14px; }
+.plainly h3 {
+  font-size: var(--step-2);
+  margin-bottom: 14px;
+}
 .plainly li {
   padding: 11px 0;
   border-top: 1px solid rgba(109, 26, 36, 0.14);
@@ -452,8 +481,14 @@ html[data-motion="off"] .motion-toggle-dot {
   line-height: 1.6;
   max-width: 68ch;
 }
-.plainly li:first-child { border-top: 0; padding-top: 0; }
-.plainly b { color: var(--wine); font-weight: 600; }
+.plainly li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.plainly b {
+  color: var(--wine);
+  font-weight: 600;
+}
 @media (min-width: 820px) {
   .plainly ul {
     display: grid;
@@ -461,11 +496,14 @@ html[data-motion="off"] .motion-toggle-dot {
     column-gap: clamp(28px, 4vw, 56px);
     align-items: start;
   }
-  .plainly li { max-width: none; }
-  .plainly li:nth-child(2) { border-top: 0; padding-top: 0; }
+  .plainly li {
+    max-width: none;
+  }
+  .plainly li:nth-child(2) {
+    border-top: 0;
+    padding-top: 0;
+  }
 }
-
-/* ---------- photographs ---------- */
 .gallery {
   --ggap: clamp(14px, 2.4vw, 30px);
   display: flex;
@@ -485,16 +523,17 @@ html[data-motion="off"] .motion-toggle-dot {
   border: 1px solid var(--rule);
   padding: 10px 10px 0;
 }
-.g img { display: block; width: 100%; height: auto; }
+.g img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .g figcaption {
   padding: 12px 2px 14px;
   font-size: 12.5px;
   line-height: 1.5;
   color: var(--muted);
 }
-/* Rows are equal height: every photograph keeps its own aspect, and the two
-   widths sum to the column. h = (row - gap - the two cards' padding+border)
-   / (a + b), so both captions start on the same line and nothing is cropped. */
 @supports (container-type: inline-size) {
   .grow img {
     height: calc((100cqw - var(--ggap) - 44px) / (var(--a) + var(--b)));
@@ -502,10 +541,14 @@ html[data-motion="off"] .motion-toggle-dot {
     max-width: none;
   }
 }
-.g-use img { max-width: 1000px; margin-inline: auto; }
-
-/* ---------- find us ---------- */
-.find-grid { display: grid; gap: clamp(28px, 4vw, 48px); }
+.g-use img {
+  max-width: 1000px;
+  margin-inline: auto;
+}
+.find-grid {
+  display: grid;
+  gap: clamp(28px, 4vw, 48px);
+}
 .find-text address {
   font-family: var(--display);
   font-size: var(--step-2);
@@ -544,7 +587,9 @@ html[data-motion="off"] .motion-toggle-dot {
   color: var(--ink);
   max-width: 46ch;
 }
-.find-media { margin: 0; }
+.find-media {
+  margin: 0;
+}
 .find-media img {
   display: block;
   width: 100%;
@@ -556,8 +601,6 @@ html[data-motion="off"] .motion-toggle-dot {
   font-size: 12.5px;
   color: var(--muted);
 }
-
-/* ---------- book ---------- */
 .book {
   background: var(--tint);
   border-top: 1px solid var(--rule);
@@ -569,8 +612,14 @@ html[data-motion="off"] .motion-toggle-dot {
   display: grid;
   gap: clamp(28px, 4vw, 56px);
 }
-.book-head h2 { margin-bottom: 16px; }
-.book-form { display: grid; gap: 18px; max-width: 480px; }
+.book-head h2 {
+  margin-bottom: 16px;
+}
+.book-form {
+  display: grid;
+  gap: 18px;
+  max-width: 480px;
+}
 .field label {
   display: block;
   font-size: 10.5px;
@@ -591,17 +640,19 @@ html[data-motion="off"] .motion-toggle-dot {
   font-family: var(--ui);
   font-size: 16px;
 }
-.field input:focus { border-color: var(--wine); }
-.field input::placeholder { color: var(--muted); opacity: 1; }
-/* the date field's own dd/mm/yyyy text is drawn by the browser, not by a
-   placeholder, and its default grey is about 2.9:1 on this paper */
-.field input::-webkit-datetime-edit,
-.field input::-webkit-datetime-edit-fields-wrapper,
-.field input::-webkit-datetime-edit-text,
-.field input::-webkit-datetime-edit-month-field,
-.field input::-webkit-datetime-edit-day-field,
-.field input::-webkit-datetime-edit-year-field { color: var(--muted); }
-.field input::-webkit-calendar-picker-indicator { opacity: 0.7; }
+.field input:focus {
+  border-color: var(--wine);
+}
+.field input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.field input::-webkit-datetime-edit, .field input::-webkit-datetime-edit-fields-wrapper, .field input::-webkit-datetime-edit-text, .field input::-webkit-datetime-edit-month-field, .field input::-webkit-datetime-edit-day-field, .field input::-webkit-datetime-edit-year-field {
+  color: var(--muted);
+}
+.field input::-webkit-calendar-picker-indicator {
+  opacity: 0.7;
+}
 .btn-wa {
   display: grid;
   gap: 2px;
@@ -619,7 +670,10 @@ html[data-motion="off"] .motion-toggle-dot {
   text-decoration: none;
   transition: background 0.18s ease;
 }
-.btn-wa:hover { background: var(--wine-deep); color: var(--paper); }
+.btn-wa:hover {
+  background: var(--wine-deep);
+  color: var(--paper);
+}
 .btn-wa-sub {
   font-size: 10.5px;
   font-weight: 400;
@@ -645,8 +699,6 @@ html[data-motion="off"] .motion-toggle-dot {
   color: var(--brass-ink);
   margin-bottom: 4px;
 }
-
-/* ---------- footer ---------- */
 .footer {
   border-top: 1px solid var(--rule);
   padding: clamp(34px, 5vw, 60px) var(--gutter) clamp(30px, 4vw, 48px);
@@ -665,7 +717,9 @@ html[data-motion="off"] .motion-toggle-dot {
   color: var(--muted);
   max-width: 74ch;
 }
-.footer-disclosure strong { color: var(--wine); }
+.footer-disclosure strong {
+  color: var(--wine);
+}
 .footer-contact {
   display: flex;
   flex-wrap: wrap;
@@ -694,11 +748,11 @@ html[data-motion="off"] .motion-toggle-dot {
   color: var(--brass-ink);
   margin-top: 10px !important;
 }
-.footer-strip [lang="te"] { letter-spacing: 0; text-transform: none; font-size: 11px; }
-
-/* ---------- gentle rise (class added by js/main.js) ----------
-   Scroll-driven, so nothing is hidden if the browser or the reader's
-   motion setting does not run it. */
+.footer-strip [lang="te"] {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 11px;
+}
 @keyframes rise-in {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }
@@ -710,8 +764,6 @@ html[data-motion="off"] .motion-toggle-dot {
     animation-range: entry 0% entry 60%;
   }
 }
-
-/* ---------- call bar ---------- */
 .callbar {
   position: fixed;
   left: 0;
@@ -731,8 +783,9 @@ body.bar-hidden .callbar {
   opacity: 0;
   pointer-events: none;
 }
-/* an explicit motion choice or the system setting wins: no slide, just gone */
-html[data-motion="off"] .callbar { transition: none; }
+html[data-motion="off"] .callbar {
+  transition: none;
+}
 .callbar a {
   display: flex;
   align-items: center;
@@ -744,57 +797,90 @@ html[data-motion="off"] .callbar { transition: none; }
   text-transform: uppercase;
   text-decoration: none;
 }
-.callbar-call { background: var(--paper-lit); color: var(--wine); }
-.callbar-wa { background: var(--wine); color: var(--paper); }
-.callbar-wa:hover { background: var(--wine-deep); color: var(--paper); }
+.callbar-call {
+  background: var(--paper-lit);
+  color: var(--wine);
+}
+.callbar-wa {
+  background: var(--wine);
+  color: var(--paper);
+}
+.callbar-wa:hover {
+  background: var(--wine-deep);
+  color: var(--paper);
+}
 body.book-visible .callbar {
   transform: translateY(120%);
   opacity: 0;
   pointer-events: none;
 }
-
-/* ============================================================
-   Wider screens
-   ============================================================ */
 @media (min-width: 560px) {
-  .facts ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .facts ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
-
 @media (min-width: 700px) {
-  .date-list { grid-template-columns: 1fr 1fr; column-gap: clamp(28px, 4vw, 64px); }
-  .rent-grid { grid-template-columns: 1fr 1fr; column-gap: clamp(28px, 5vw, 72px); }
+  .date-list {
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(28px, 4vw, 64px);
+  }
+  .rent-grid {
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(28px, 5vw, 72px);
+  }
 }
-
 @media (min-width: 820px) {
-  .gallery { align-items: start; }
-  .g-use figcaption { max-width: 1000px; margin-inline: auto; text-align: center; }
-
+  .gallery {
+    align-items: start;
+  }
+  .g-use figcaption {
+    max-width: 1000px;
+    margin-inline: auto;
+    text-align: center;
+  }
   .moment {
     grid-template-columns: 52px minmax(0, 15rem) minmax(0, 1fr);
     column-gap: clamp(20px, 3vw, 40px);
     align-items: baseline;
     padding: 30px 0;
   }
-  .moment-num { grid-column: 1; grid-row: 1 / span 2; align-self: start; padding-top: 6px; }
-  .moment h3 { grid-column: 2; grid-row: 1; }
-  .moment h4 { grid-column: 2; grid-row: 2; }
-  .moment p { grid-column: 3; grid-row: 1 / span 2; margin-top: 0; max-width: 52ch; }
+  .moment-num {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: start;
+    padding-top: 6px;
+  }
+  .moment h3 {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .moment h4 {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .moment p {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+    max-width: 52ch;
+  }
 }
-
 @media (min-width: 900px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
     align-items: end;
     gap: clamp(32px, 5vw, 64px);
   }
-  .hall-body,
-  .rooms-body,
-  .find-grid {
+  .hall-body, .rooms-body, .find-grid {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: clamp(40px, 6vw, 88px);
   }
-  .rooms-body { align-items: end; }
+  .rooms-body {
+    align-items: end;
+  }
   .book-in {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
     gap: clamp(40px, 6vw, 88px);
@@ -810,10 +896,13 @@ body.book-visible .callbar {
     overflow: hidden;
     box-shadow: 0 10px 30px rgba(58, 16, 24, 0.14);
   }
-  .callbar a { padding: 0 22px; }
-  body { padding-bottom: 0; }
+  .callbar a {
+    padding: 0 22px;
+  }
+  body {
+    padding-bottom: 0;
+  }
 }
-
 @media (min-width: 1040px) {
   .masthead-in {
     grid-template-columns: auto minmax(0, 1fr) auto;
@@ -821,8 +910,13 @@ body.book-visible .callbar {
     gap: 0 24px;
     padding-block: 12px;
   }
-  .nav-toggle { display: none; }
-  .site-nav { display: block; justify-self: center; }
+  .nav-toggle {
+    display: none;
+  }
+  .site-nav {
+    display: block;
+    justify-self: center;
+  }
   .masthead[data-nav-open] .site-nav {
     position: static;
     background: none;
@@ -856,37 +950,49 @@ body.book-visible .callbar {
     transform-origin: left;
     transition: transform 0.22s ease;
   }
-  .site-nav a:not(.nav-cta):hover::after,
-  .site-nav a:not(.nav-cta):focus-visible::after { transform: scaleX(1); }
+  .site-nav a:not(.nav-cta):hover::after, .site-nav a:not(.nav-cta):focus-visible::after {
+    transform: scaleX(1);
+  }
   .site-nav .nav-cta {
     margin-top: 0;
     padding: 0 16px;
     min-height: 40px;
   }
-  .facts ul { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .facts li { padding: 20px 16px 22px; }
-  .facts .note { font-size: 12.5px; }
+  .facts ul {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .facts li {
+    padding: 20px 16px 22px;
+  }
+  .facts .note {
+    font-size: 12.5px;
+  }
 }
-
-/* very small phones: give the wordmark room by tucking the motion label away */
 @media (max-width: 430px) {
-  .wordmark-name { font-size: 0.95rem; }
-  .wordmark-place { font-size: 8.5px; letter-spacing: 0.18em; }
+  .wordmark-name {
+    font-size: 0.95rem;
+  }
+  .wordmark-place {
+    font-size: 8.5px;
+    letter-spacing: 0.18em;
+  }
   .motion-toggle {
     width: 44px;
     padding: 0;
     justify-content: center;
     border-color: transparent;
   }
-  .motion-toggle:hover { border-color: var(--rule); }
+  .motion-toggle:hover {
+    border-color: var(--rule);
+  }
   .motion-toggle-label {
     position: absolute;
-    width: 1px; height: 1px;
+    width: 1px;
+    height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  /* a switch, not a dot: the shape alone says "toggle" at phone width */
   .motion-toggle-dot {
     position: relative;
     width: 28px;
@@ -916,16 +1022,11 @@ body.book-visible .callbar {
     background: var(--muted);
   }
 }
-
-/* small phones: the 44px switch costs the wordmark a line, so trim the name */
 @media (max-width: 360px) {
-  .wordmark-name { font-size: 0.85rem; }
+  .wordmark-name {
+    font-size: 0.85rem;
+  }
 }
-
-/* ---------- act one: the arch as a depth portal ----------
-   Everything below only exists once js/portal.js has wrapped the
-   photograph. With JS off there is no .portal-frame and the hero
-   is exactly the flat figure it was. */
 .portal-frame {
   position: relative;
   width: min(100%, 1600px);
@@ -947,20 +1048,20 @@ body.book-visible .callbar {
   transform-origin: 50% 55%;
   will-change: transform;
 }
-.portal-haze,
-.portal-motes {
+.portal-haze, .portal-motes {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 .portal-haze {
-  background:
-    radial-gradient(60% 52% at 74% 16%, rgba(255, 244, 222, 0.55), rgba(255, 244, 222, 0) 70%),
+  background: radial-gradient(60% 52% at 74% 16%, rgba(255, 244, 222, 0.55), rgba(255, 244, 222, 0) 70%),
     radial-gradient(90% 70% at 20% 92%, rgba(109, 26, 36, 0.10), rgba(109, 26, 36, 0) 65%);
   mix-blend-mode: screen;
   will-change: transform;
 }
-.portal-motes { overflow: hidden; }
+.portal-motes {
+  overflow: hidden;
+}
 .portal-motes i {
   position: absolute;
   width: var(--s, 2px);
@@ -977,23 +1078,32 @@ body.book-visible .callbar {
   70%  { opacity: 0.55; }
   100% { transform: translate3d(var(--drift, 8px), -46px, 0) scale(1.1); opacity: 0; }
 }
-html[data-motion="off"] .portal-motes i { animation: none; opacity: 0.35; }
-
-/* ---------- act two: the aisle ----------
-   The five moments are a plain list in the HTML and stay one when this
-   script does not run. With it, the section pins, the photographs glide
-   and the moments pass through the frame in depth. */
-.moment-type { display: grid; gap: 6px; }
-@media (min-width: 760px) {
-  .moment-type { grid-column: 2; grid-row: 1 / span 2; }
-  .moment-copy { grid-column: 3; grid-row: 1 / span 2; margin-top: 0; max-width: 52ch; }
+html[data-motion="off"] .portal-motes i {
+  animation: none;
+  opacity: 0.35;
 }
-
-.aisle-track { position: relative; }
+.moment-type {
+  display: grid;
+  gap: 6px;
+}
+@media (min-width: 760px) {
+  .moment-type {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .moment-copy {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+    max-width: 52ch;
+  }
+}
+.aisle-track {
+  position: relative;
+}
 .aisle-pin {
   position: sticky;
   top: 0;
-  height: 100vh;
   height: 100dvh;
   overflow: hidden;
   perspective: 900px;
@@ -1006,10 +1116,6 @@ html[data-motion="off"] .portal-motes i { animation: none; opacity: 0.35; }
   inset: 0;
   transform-style: preserve-3d;
 }
-/* One layer per moment. The layer is capped at the photograph's own pixel
-   width (--frame-w is set from the file's real size in aisle.js), so nothing
-   is ever stretched past the file it came from; whatever the cap leaves at
-   the sides is the dark of the room, not a lighter box. */
 .aisle-photo {
   position: absolute;
   top: 0;
@@ -1033,30 +1139,25 @@ html[data-motion="off"] .portal-motes i { animation: none; opacity: 0.35; }
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(70% 50% at 50% 46%, rgba(45, 12, 18, 0.74), rgba(45, 12, 18, 0.42) 55%, rgba(45, 12, 18, 0.12) 82%),
+  background: radial-gradient(70% 50% at 50% 46%, rgba(45, 12, 18, 0.74), rgba(45, 12, 18, 0.42) 55%, rgba(45, 12, 18, 0.12) 82%),
     linear-gradient(to bottom, rgba(58, 16, 24, 0.22), rgba(58, 16, 24, 0) 30%),
     linear-gradient(to left, rgba(32, 10, 15, 0.5), rgba(32, 10, 15, 0) 24%);
   opacity: 0;
 }
-.aisle-warm,
-.aisle-dusk {
+.aisle-warm, .aisle-dusk {
   position: absolute;
   inset: 0;
   pointer-events: none;
   opacity: 0;
 }
 .aisle-warm {
-  background:
-    radial-gradient(120% 90% at 50% 100%, rgba(224, 166, 58, 0.55), rgba(224, 166, 58, 0) 68%),
+  background: radial-gradient(120% 90% at 50% 100%, rgba(224, 166, 58, 0.55), rgba(224, 166, 58, 0) 68%),
     radial-gradient(80% 60% at 50% 0%, rgba(255, 246, 226, 0.35), rgba(255, 246, 226, 0) 70%);
   mix-blend-mode: soft-light;
 }
 .aisle-dusk {
   background: linear-gradient(to top, rgba(109, 26, 36, 0.62), rgba(58, 16, 24, 0.34) 55%, rgba(58, 16, 24, 0.12));
 }
-
-/* the list becomes the stage */
 .morning.is-aisle .moments {
   position: absolute;
   inset: 0;
@@ -1091,6 +1192,7 @@ html[data-motion="off"] .portal-motes i { animation: none; opacity: 0.35; }
   transform-style: preserve-3d;
   will-change: transform, opacity;
   text-shadow: 0 2px 10px rgba(38, 10, 15, 0.8), 0 8px 40px rgba(38, 10, 15, 0.6);
+  display: none;
 }
 .morning.is-aisle .moment-type h3 {
   margin: 0;
@@ -1113,7 +1215,6 @@ html[data-motion="off"] .portal-motes i { animation: none; opacity: 0.35; }
   max-width: none;
   margin: 0;
   padding: 14px 18px 15px;
-  background: rgba(32, 10, 15, 0.55);
   border-left: 2px solid var(--brass);
   color: #fdf4e4;
   font-size: clamp(0.9rem, 1.35vw, 1rem);
@@ -1121,38 +1222,43 @@ html[data-motion="off"] .portal-motes i { animation: none; opacity: 0.35; }
   text-shadow: 0 1px 8px rgba(38, 10, 15, 0.75);
   opacity: 0;
   will-change: opacity, transform;
+  background: linear-gradient(to right, rgba(26, 8, 12, 0.86), rgba(26, 8, 12, 0.64));
+  box-shadow: 0 18px 44px rgba(26, 8, 12, 0.22);
 }
 .morning.is-aisle .moment-copy::before {
   content: attr(data-num);
   display: block;
   margin-bottom: 8px;
-  color: var(--brass-ink);
   font-size: 9.5px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
+  color: #f4dca8;
 }
 @media (max-width: 759px) {
   .morning.is-aisle .moment-copy {
     left: 14px;
     right: 14px;
-    /* clear of the call bar, which is fixed to the bottom of the phone */
     bottom: 92px;
     width: auto;
     padding: 12px 14px 13px;
     background: rgba(32, 10, 15, 0.62);
     font-size: 0.875rem;
   }
-  .morning.is-aisle .moment-type { bottom: 336px; left: 14px; right: 14px; width: auto; }
-  .morning.is-aisle .moment-type h3 { font-size: clamp(1.6rem, 8vw, 2.2rem); }
+  .morning.is-aisle .moment-type {
+    bottom: 336px;
+    left: 14px;
+    right: 14px;
+    width: auto;
+  }
+  .morning.is-aisle .moment-type h3 {
+    font-size: clamp(1.6rem, 8vw, 2.2rem);
+  }
 }
 html[data-motion="off"] .morning.is-aisle .aisle-pin {
-  height: auto; position: static; perspective: none;
+  height: auto;
+  position: static;
+  perspective: none;
 }
-
-
-/* ---------- act two overlay: headline, stepper, counter ----------
-   The composition of the second mockup. Built by aisle.js, so it only
-   exists when the pin does. */
 .morning.is-aisle .section-head {
   position: absolute;
   width: 1px;
@@ -1165,9 +1271,9 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
   position: absolute;
   top: clamp(24px, 10vh, 96px);
   left: clamp(18px, 6vw, 92px);
-  z-index: 5;
   max-width: min(88vw, 33rem);
   color: #fff8ec;
+  z-index: 6;
 }
 .aisle-eyebrow {
   margin: 0 0 12px;
@@ -1226,7 +1332,9 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
   border: 1px solid currentColor;
   transition: background 0.25s ease, box-shadow 0.25s ease;
 }
-.aisle-steps li.is-on { color: #ffffff; }
+.aisle-steps li.is-on {
+  color: #ffffff;
+}
 .aisle-steps li.is-on i {
   background: var(--brass);
   border-color: var(--brass);
@@ -1244,12 +1352,23 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
   color: rgba(255, 248, 236, 0.78);
   text-shadow: 0 1px 8px rgba(32, 10, 15, 0.85);
 }
-.aisle-count b { font-weight: 600; color: #fff8ec; }
-
+.aisle-count b {
+  font-weight: 600;
+  color: #fff8ec;
+}
 @media (max-width: 759px) {
-  .aisle-head { top: 84px; left: 14px; right: 14px; max-width: none; }
-  .aisle-title { font-size: clamp(1.45rem, 7.4vw, 1.95rem); }
-  .aisle-lede { display: none; }
+  .aisle-head {
+    top: 84px;
+    left: 14px;
+    right: 14px;
+    max-width: none;
+  }
+  .aisle-title {
+    font-size: clamp(1.45rem, 7.4vw, 1.95rem);
+  }
+  .aisle-lede {
+    display: none;
+  }
   .aisle-steps {
     top: 212px;
     bottom: auto;
@@ -1259,35 +1378,36 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
     grid-auto-flow: column;
     gap: 10px;
   }
-  .aisle-steps li { grid-template-columns: auto; }
+  .aisle-steps li {
+    grid-template-columns: auto;
+  }
   .aisle-step-name {
     position: absolute;
-    width: 1px; height: 1px;
+    width: 1px;
+    height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  .aisle-steps li i { width: 6px; height: 6px; }
-  .aisle-count { bottom: auto; top: 214px; left: auto; right: 14px; transform: none; }
+  .aisle-steps li i {
+    width: 6px;
+    height: 6px;
+  }
+  .aisle-count {
+    bottom: auto;
+    top: 214px;
+    left: auto;
+    right: 14px;
+    transform: none;
+  }
 }
-
-/* ---------- audit pass: framing, contrast, the phone stats panel ----------
-   Item 3: the aisle is a full-viewport act. The section's inline padding
-   and its top rule are removed for the pinned track only.
-   Item 4: nothing is stretched past its own file. The aisle photograph is
-   full-bleed up to 1440 (a 1200px file, so at most 1.13x there); above that
-   it is contained at its own size. The 640x748 floral portrait is always
-   contained, because stretching it to fill a desktop is a 3x blow-up. */
 .morning.is-aisle {
   padding: 0;
   border-top: 0;
 }
-.morning.is-aisle .aisle-pin { background: #1a080c; }
-
-/* Item 5: the caption number and the right-hand rail have to survive the
-   bright windows and chairs behind them. Light text plus a local scrim,
-   not lighter text alone. */
-.morning.is-aisle .moment-copy::before { color: #f4dca8; }
+.morning.is-aisle .aisle-pin {
+  background: #1a080c;
+}
 .morning.is-aisle .aisle-steps {
   padding: 14px 14px 14px 30px;
   background: linear-gradient(to left,
@@ -1297,37 +1417,41 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
 }
 .morning.is-aisle .aisle-lede {
   display: inline-block;
-  padding: 7px 12px;
-  background: linear-gradient(to right, rgba(26, 8, 12, 0.58), rgba(26, 8, 12, 0.34));
+  background: none;
+  padding: 0;
+  text-shadow: 0 1px 14px rgba(18, 5, 9, 0.75);
 }
-
-/* Item 6: three stats in a two-column grid left an empty tinted cell at
-   the bottom right on a phone. */
 @media (max-width: 559px) {
-  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .stats li { padding: 14px 10px 16px; }
-  .stats b { font-size: 1.45rem; }
-  .stats span { font-size: 9px; letter-spacing: 0.1em; }
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .stats li {
+    padding: 14px 10px 16px;
+  }
+  .stats b {
+    font-size: 1.45rem;
+  }
+  .stats span {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
 }
-
-/* the lede is a desktop note; on a phone it collided with the dots and the
-   counter, so it stays out of the overlay there */
 @media (max-width: 759px) {
-  .morning.is-aisle .aisle-lede { display: none; }
+  .morning.is-aisle .aisle-lede {
+    display: none;
+  }
 }
-
-/* ---------- the fixed call bar must never sit on top of body text ----------
-   base.css reserves the bar height at the end of the document; these rules
-   reserve it at the end of every section too, so whenever a section's last
-   line comes to rest at the bottom of a phone screen the bar is over
-   padding rather than over words. */
 @media (max-width: 899px) {
-  .section { padding-bottom: calc(var(--sect-y) + var(--bar-h)); }
-  .footer { padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 8px); }
+  .section {
+    padding-bottom: calc(var(--sect-y) + var(--bar-h));
+  }
+  .footer {
+    padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 8px);
+  }
 }
-
-/* the times, kept on a phone where the full lede is hidden */
-.aisle-times { display: none; }
+.aisle-times {
+  display: none;
+}
 @media (max-width: 759px) {
   .aisle-times {
     display: block;
@@ -1339,10 +1463,9 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
     text-shadow: 0 1px 10px rgba(32, 10, 15, 0.9);
   }
 }
-
-/* the act ended on a hard edge of the dusk overlay where it met the next
-   section; it now dissolves into the paper instead */
-.morning.is-aisle .aisle-track { position: relative; }
+.morning.is-aisle .aisle-track {
+  position: relative;
+}
 .morning.is-aisle .aisle-track::after {
   content: "";
   position: absolute;
@@ -1354,19 +1477,10 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
   pointer-events: none;
   z-index: 6;
 }
-
-/* ---------- the dots sit on the photograph, not on a plate ----------
-   The scrim above is right for the vertical rail on a wide screen; at
-   phone width the rail becomes a short horizontal row and the same
-   gradient read as a hard-edged floating box. Here the plate goes and
-   each dot carries a tight shadow instead. Declared last on purpose:
-   it has to beat the rail rule above, which has equal specificity. */
 @media (max-width: 759px) {
   .morning.is-aisle .aisle-steps {
     padding: 0;
     background: none;
-    /* with the plate gone the row sits under the head block, whatever
-       height the lede makes it */
     top: calc(var(--head-bottom, 238px) + 14px);
     filter: drop-shadow(0 1px 2px rgba(18, 5, 9, 0.9));
   }
@@ -1382,11 +1496,6 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
     text-shadow: 0 1px 2px rgba(18, 5, 9, 0.95), 0 0 10px rgba(18, 5, 9, 0.7);
   }
 }
-
-/* ---------- what the photograph actually is ----------
-   The act describes five rituals and shows five photographs of the hall.
-   Saying so once, plainly, is the difference between art direction and a
-   false claim about a real venue. */
 .aisle-note {
   margin: 10px 0 0;
   font-size: 11px;
@@ -1395,7 +1504,6 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
   color: rgba(255, 248, 236, 0.74);
   text-shadow: 0 1px 8px rgba(32, 10, 15, 0.8);
 }
-/* two classes deep: .moment p sets the ink colour and would otherwise win */
 .moment-copy .moment-photo-note {
   margin: 12px 0 0;
   font-size: 11.5px;
@@ -1405,24 +1513,30 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
   padding-top: 9px;
   border-top: 1px solid rgba(255, 248, 236, 0.18);
 }
-
-/* ---------- act one: the gate, at its own size ---------- */
-.hero { padding-top: 0; }
 .gate-stage {
   position: relative;
   display: grid;
   background: var(--paper);
   overflow: hidden;
 }
-.gate-media { margin: 0; width: 100%; display: grid; justify-items: center; }
+.gate-media {
+  margin: 0;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+}
 .gate-media img {
   display: block;
   width: 100%;
-  max-width: 1600px;      /* the file's own width: never upscaled */
+  max-width: 1600px;
   height: auto;
 }
-.gate-copy { padding: 20px var(--gutter) 4px; }
-.gate-copy h1 { margin-top: 8px; }
+.gate-copy {
+  padding: 20px var(--gutter) 4px;
+}
+.gate-copy h1 {
+  margin-top: 8px;
+}
 .gate-caption {
   margin: 0;
   padding: 0 var(--gutter) 22px;
@@ -1432,7 +1546,6 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
   color: var(--muted);
   text-align: right;
 }
-
 @media (min-width: 900px) {
   .gate-media img {
     aspect-ratio: 2 / 1;
@@ -1441,7 +1554,10 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
   }
   .gate-stage::before {
     content: '';
-    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
     background: linear-gradient(90deg,
       rgba(246,236,220,0.96) 0%,
       rgba(246,236,220,0.88) 24%,
@@ -1449,22 +1565,23 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
       rgba(246,236,220,0) 62%);
   }
   .gate-copy {
-    position: absolute; z-index: 2;
-    left: 50%; transform: translateX(-50%);
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    transform: translateX(-50%);
     bottom: clamp(30px, 4vw, 58px);
     width: min(var(--wrap), 100% - 2 * var(--gutter));
     padding: 0;
   }
   .gate-caption {
-    position: relative; z-index: 2;
+    position: relative;
+    z-index: 2;
     width: min(var(--wrap), 100% - 2 * var(--gutter));
     margin: 14px auto 0;
     padding: 0;
     text-align: left;
   }
 }
-
-/* phone: a taller cut of the gate, and the concept strip on one line */
 @media (max-width: 899px) {
   .gate-media img {
     aspect-ratio: 4 / 5;
@@ -1474,14 +1591,19 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
   }
 }
 @media (max-width: 480px) {
-  .strip { font-size: 8.5px; letter-spacing: 0.06em; padding: 7px var(--gutter); white-space: nowrap; }
-  .strip span[lang="te"] { font-size: 8.5px; }
+  .strip {
+    font-size: 8.5px;
+    letter-spacing: 0.06em;
+    padding: 7px var(--gutter);
+    white-space: nowrap;
+  }
+  .strip span[lang="te"] {
+    font-size: 8.5px;
+  }
 }
-
-/* ---------- act two: the type page (moment 02) ---------- */
 .aisle-photo--panel {
-  background: var(--paper-lit);
-  box-shadow: inset 0 0 0 1px var(--rule);
+  background: var(--paper);
+  box-shadow: none;
 }
 .aisle-photo--panel::after {
   content: "";
@@ -1489,6 +1611,7 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
   inset: clamp(28px, 4vw, 56px);
   border: 1px solid var(--rule);
   pointer-events: none;
+  display: none;
 }
 .aisle-track.is-panel .moment-type h3 {
   color: var(--wine);
@@ -1504,16 +1627,37 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
   color: var(--ink);
   text-shadow: none;
 }
-.aisle-track.is-panel .moment-copy::before { color: var(--brass-ink); }
-.aisle-track.is-panel .aisle-eyebrow,
-.aisle-track.is-panel .aisle-title { color: var(--wine); text-shadow: none; }
-.aisle-track.is-panel .aisle-lede { background: transparent; color: var(--ink); box-shadow: none; }
-.aisle-track.is-panel .aisle-steps { background: rgba(246,236,220,0.72); }
-.aisle-track.is-panel .aisle-steps li { color: var(--muted); }
-.aisle-track.is-panel .aisle-steps li.is-on { color: var(--wine); }
-.aisle-track.is-panel .aisle-count { color: var(--muted); }
-.aisle-track.is-panel .aisle-count b { color: var(--wine); }
-.aisle-track.is-panel .moment-type { bottom: clamp(238px, 34vh, 320px); }
+.aisle-track.is-panel .moment-copy::before {
+  color: var(--brass-ink);
+}
+.aisle-track.is-panel .aisle-eyebrow, .aisle-track.is-panel .aisle-title {
+  color: var(--wine);
+  text-shadow: none;
+}
+.aisle-track.is-panel .aisle-lede {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+}
+.aisle-track.is-panel .aisle-steps {
+  background: none;
+  filter: none;
+}
+.aisle-track.is-panel .aisle-steps li {
+  color: var(--muted);
+}
+.aisle-track.is-panel .aisle-steps li.is-on {
+  color: var(--wine);
+}
+.aisle-track.is-panel .aisle-count {
+  color: var(--muted);
+}
+.aisle-track.is-panel .aisle-count b {
+  color: var(--wine);
+}
+.aisle-track.is-panel .moment-type {
+  bottom: clamp(238px, 34vh, 320px);
+}
 .aisle-panel-foot {
   position: absolute;
   left: clamp(46px, 6vw, 100px);
@@ -1531,15 +1675,9 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
   text-shadow: none;
   box-shadow: none;
 }
-
-/* ---------- act two: the name inside the card, and the plate ----------
-   The overlay name was tuned on frames that gave it dark ground. The
-   lightest frame in the act (moment 01) does not, so the name now travels
-   inside the copy card, which carries its own scrim: contrast is a
-   property of the card, not of whatever the photograph happens to do. */
-.morning.is-aisle .moment-type { display: none; }
-
-.morning.is-aisle .moment-name { margin: 0 0 11px; }
+.morning.is-aisle .moment-name {
+  margin: 0 0 11px;
+}
 .morning.is-aisle .moment-name-title {
   margin: 0;
   font-family: var(--display);
@@ -1554,16 +1692,10 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
   color: #ffe9c4;
 }
 @media (max-width: 759px) {
-  .morning.is-aisle .moment-name-title { font-size: clamp(1.45rem, 6.6vw, 2rem); }
+  .morning.is-aisle .moment-name-title {
+    font-size: clamp(1.45rem, 6.6vw, 2rem);
+  }
 }
-
-/* moment 02 has no photograph, so it is a plate: one hairline-framed card
-   of ink on paper, and the paper around it is margin. */
-.aisle-photo--panel {
-  background: var(--paper);
-  box-shadow: none;
-}
-.aisle-photo--panel::after { display: none; }
 .aisle-plate {
   position: absolute;
   left: 50%;
@@ -1593,6 +1725,7 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
   font-size: clamp(0.95rem, 1.35vw, 1.05rem);
   line-height: 1.6;
   color: var(--ink);
+  max-width: 42ch;
 }
 .aisle-plate .plate-foot {
   margin: clamp(22px, 3vw, 30px) 0 0;
@@ -1606,8 +1739,9 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
   color: var(--brass-ink);
   max-width: 36ch;
 }
-.morning.is-aisle .moment.moment--plate .moment-copy { display: none; }
-
+.morning.is-aisle .moment.moment--plate .moment-copy {
+  display: none;
+}
 @media (max-width: 759px) {
   .aisle-plate {
     top: auto;
@@ -1616,58 +1750,40 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
     width: calc(100vw - 28px);
     padding: 24px 20px 22px;
   }
-  .aisle-plate h3 { font-size: clamp(1.75rem, 8.4vw, 2.3rem); }
-  .aisle-plate .plate-foot { font-size: 9.5px; letter-spacing: 0.14em; }
+  .aisle-plate h3 {
+    font-size: clamp(1.75rem, 8.4vw, 2.3rem);
+  }
+  .aisle-plate .plate-foot {
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+  }
 }
-/* the phone's times line is the lede's stand-in on a phone, so it has to
-   invert with the rest of the overlay on the plate slot */
 .aisle-track.is-panel .aisle-times {
   color: var(--ink);
   text-shadow: none;
 }
-.aisle-plate .plate-copy { max-width: 42ch; }
-
-/* ---------- act two: ground under the headline ----------
-   The headline is the same words on all five frames, and the lightest
-   frame in the act is a pale drape. Rather than tune a scrim per frame,
-   the head block carries its own soft ground on every frame: strong
-   enough for the lightest photograph, invisible on the dark ones. */
-.aisle-head { z-index: 6; }
 .aisle-head::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: -22px -34px -26px -30px;
   border-radius: 4px;
-  background:
-    radial-gradient(120% 120% at 12% 30%, rgba(26, 8, 12, 0.70), rgba(26, 8, 12, 0.46) 58%, rgba(26, 8, 12, 0) 88%);
+  background: radial-gradient(120% 120% at 12% 30%, rgba(26, 8, 12, 0.70), rgba(26, 8, 12, 0.46) 58%, rgba(26, 8, 12, 0) 88%);
   pointer-events: none;
+  display: none;
 }
-.aisle-track.is-panel .aisle-head::before { display: none; }
-
-/* the card the name now lives in needs to be a ground, not a tint */
-.morning.is-aisle .moment-copy {
-  background: linear-gradient(to right, rgba(26, 8, 12, 0.86), rgba(26, 8, 12, 0.64));
-  box-shadow: 0 18px 44px rgba(26, 8, 12, 0.22);
+.aisle-track.is-panel .aisle-head::before {
+  display: none;
 }
 @media (max-width: 759px) {
   .morning.is-aisle .moment-copy {
     background: linear-gradient(to bottom, rgba(26, 8, 12, 0.88), rgba(26, 8, 12, 0.72));
   }
 }
-/* the card's own text rules reach these two lines, so they are re-stated
-   at a specificity that survives them */
 .morning.is-aisle .moment-name-te {
   color: #ffe9c4;
   text-shadow: none;
 }
-
-/* ---------- act two: the top scrim ----------
-   A radial centred on the head shows its own shape whenever the ground
-   behind it is light. This is a full-width band instead: dark at the top
-   edge of the frame, gone by 45% of its height, on every frame. It has no
-   outline to give away, and on the dark frames there is nothing to darken. */
-.aisle-head::before { display: none; }
 .aisle-pin::before {
   content: "";
   position: absolute;
@@ -1685,14 +1801,9 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
     rgba(26, 8, 12, 0.10) 56%,
     rgba(26, 8, 12, 0) 68%);
 }
-.aisle-track.is-panel .aisle-pin::before { display: none; }
-
-/* the moment rail on the plate slot keeps the photograph treatment's grey
-   panel, which reads as a box on cream */
-.aisle-track.is-panel .aisle-steps { background: none; }
-
-/* the plate centres in the space between the head block and the call bar,
-   not on the viewport */
+.aisle-track.is-panel .aisle-pin::before {
+  display: none;
+}
 @media (max-width: 759px) {
   .aisle-plate {
     top: 56%;
@@ -1700,30 +1811,14 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
     transform: translate(-50%, -50%);
   }
 }
-
-/* ---------- act two: full-bleed sources, and the plate at the foot ----------
-   All four photographs are cut from the listing's own originals (the =s0
-   files, 4640 wide) to 1600 wide, so at a 1440 frame cover fills edge to
-   edge with no upscaling and no maroon band at the sides. */
-.morning.is-aisle .aisle-photo { max-width: var(--frame-w, 1600px); }
-
-/* the lede is carried by the band now; a box with an edge on a pale drape
-   is the same defect as the radial */
-.morning.is-aisle .aisle-lede {
-  background: none;
-  padding: 0;
-  text-shadow: 0 1px 14px rgba(18, 5, 9, 0.75);
+.morning.is-aisle .aisle-photo {
+  max-width: var(--frame-w, 1600px);
 }
-
-/* a phone card that lets the flowers through the ends of the lines */
 @media (max-width: 759px) {
   .morning.is-aisle .moment-copy {
     background: rgba(22, 7, 10, 0.94);
   }
 }
-
-/* the plate takes the copy card's place: same gutter, same width, same
-   foot. The empty paper above it is where the photograph would be. */
 @media (min-width: 760px) {
   .aisle-plate {
     left: clamp(18px, 6vw, 92px);
@@ -1733,9 +1828,19 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
     width: min(86vw, 30rem);
     padding: 22px 24px 20px;
   }
-  .aisle-plate h3 { font-size: clamp(1.45rem, 2.3vw, 1.95rem); }
-  .aisle-plate .plate-copy { font-size: 0.9375rem; margin-top: 14px; }
-  .aisle-plate .plate-foot { margin-top: 16px; padding-top: 12px; font-size: 9.5px; letter-spacing: 0.14em; }
+  .aisle-plate h3 {
+    font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+  }
+  .aisle-plate .plate-copy {
+    font-size: 0.9375rem;
+    margin-top: 14px;
+  }
+  .aisle-plate .plate-foot {
+    margin-top: 16px;
+    padding-top: 12px;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+  }
 }
 @media (max-width: 759px) {
   .aisle-plate {
@@ -1748,33 +1853,16 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
     padding: 18px 16px 16px;
   }
 }
-
-/* ---------- the lede belongs to the act, not to every frame ----------
-   The same three lines sat on all five photographs as chrome over the
-   picture, and on the two bright frames white type over pale garlands is
-   not readable whatever the band does. The lede introduces the act, so it
-   rides the first frame and leaves the rest clean; the eyebrow and the
-   headline are short enough to carry all five. The phone's times line is
-   the same sentence in another form and follows the same rule. */
-.aisle-lede, .aisle-times { transition: opacity 0.4s ease, visibility 0.4s linear; }
-.aisle-track:not(.is-intro) .aisle-lede,
-.aisle-track:not(.is-intro) .aisle-times {
+.aisle-lede, .aisle-times {
+  transition: opacity 0.4s ease, visibility 0.4s linear;
+}
+.aisle-track:not(.is-intro) .aisle-lede, .aisle-track:not(.is-intro) .aisle-times {
   opacity: 0;
   visibility: hidden;
 }
-
-/* ---------- the pale pill behind the counter and the rail ----------
-   It was never a box. Both elements carry a wide dark text-shadow so the
-   type survives a bright photograph; on the plate slot that shadow sits
-   on cream and reads as a grey pill behind the words, and on a phone it
-   reads the same way over pale garlands. On paper the shadow goes, and on
-   a phone the glow is cut back to a tight edge shadow that only holds the
-   glyphs. */
-.aisle-track.is-panel .aisle-steps li,
-.aisle-track.is-panel .aisle-count,
-.aisle-track.is-panel .aisle-count b { text-shadow: none; }
-.aisle-track.is-panel .aisle-steps { filter: none; }
-
+.aisle-track.is-panel .aisle-steps li, .aisle-track.is-panel .aisle-count, .aisle-track.is-panel .aisle-count b {
+  text-shadow: none;
+}
 @media (max-width: 759px) {
   .morning.is-aisle .aisle-count {
     text-shadow: 0 1px 2px rgba(18, 5, 9, 0.9);
@@ -1789,12 +1877,6 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
     box-shadow: 0 0 0 1px rgba(18, 5, 9, 0.55), 0 0 0 4px rgba(224, 190, 114, 0.3);
   }
 }
-
-/* ---------- act three: the plate ----------
-   The photograph is landscape (1400x950) and it is the whole point: the gold
-   pillars, the two peacocks and the side garlands only exist across its
-   width, so it is never cropped to a portrait frame. The facts sit above it
-   in three columns, which keeps the image at the column's full width. */
 .plate-facts {
   margin: 0 0 clamp(28px, 4vw, 52px);
   display: grid;
@@ -1814,7 +1896,9 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
   line-height: 1.55;
   color: var(--ink);
 }
-.plate { margin: 0; }
+.plate {
+  margin: 0;
+}
 .plate img {
   display: block;
   width: 100%;
@@ -1833,21 +1917,37 @@ html[data-motion="off"] .morning.is-aisle .aisle-pin {
   color: var(--muted);
   max-width: 1400px;
 }
-.plate figcaption span { max-width: 62ch; }
-.plate-note { color: var(--muted); opacity: 0.85; }
-
+.plate figcaption span {
+  max-width: 62ch;
+}
+.plate-note {
+  color: var(--muted);
+  opacity: 0.85;
+}
 @media (max-width: 899px) {
-  .plate-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plate-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (max-width: 559px) {
-  .plate-facts { grid-template-columns: 1fr; gap: 18px; }
-  .plate img { border-left: 0; border-right: 0; }
+  .plate-facts {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .plate img {
+    border-left: 0;
+    border-right: 0;
+  }
 }
-
-/* equal-height rows stack below the two-up breakpoint (must follow the @supports block) */
 @media (max-width: 819px) {
-  .grow { display: block; }
-  .grow img { height: auto; width: 100%; }
-  .grow > .g + .g { margin-top: var(--ggap); }
+  .grow {
+    display: block;
+  }
+  .grow img {
+    height: auto;
+    width: 100%;
+  }
+  .grow > .g + .g {
+    margin-top: var(--ggap);
+  }
 }
-
