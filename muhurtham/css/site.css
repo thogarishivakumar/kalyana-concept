@@ -703,13 +703,11 @@ html[data-motion="off"] .motion-toggle-dot {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    html[data-motion="on"] .rise {
-      animation: rise-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
+@supports (animation-timeline: view()) {
+  html[data-motion="on"] .rise {
+    animation: rise-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
   }
 }
 
@@ -833,11 +831,13 @@ body.book-visible .callbar {
   }
   .site-nav ul {
     display: flex;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: clamp(12px, 1.6vw, 24px);
+    gap: clamp(10px, 1.3vw, 22px);
   }
   .site-nav a {
     min-height: 44px;
+    white-space: nowrap;
     font-size: 11px;
     letter-spacing: 0.13em;
     border-bottom: 0;
@@ -928,6 +928,8 @@ body.book-visible .callbar {
    is exactly the flat figure it was. */
 .portal-frame {
   position: relative;
+  width: min(100%, 1600px);
+  margin-inline: auto;
   overflow: hidden;
   border: 1px solid var(--rule);
   background: var(--tint);
@@ -975,9 +977,7 @@ body.book-visible .callbar {
   70%  { opacity: 0.55; }
   100% { transform: translate3d(var(--drift, 8px), -46px, 0) scale(1.1); opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .portal-motes i { animation: none; opacity: 0.35; }
-}
+html[data-motion="off"] .portal-motes i { animation: none; opacity: 0.35; }
 
 /* ---------- act two: the aisle ----------
    The five moments are a plain list in the HTML and stay one when this
@@ -1145,8 +1145,8 @@ body.book-visible .callbar {
   .morning.is-aisle .moment-type { bottom: 336px; left: 14px; right: 14px; width: auto; }
   .morning.is-aisle .moment-type h3 { font-size: clamp(1.6rem, 8vw, 2.2rem); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .morning.is-aisle .aisle-pin { height: auto; position: static; perspective: none; }
+html[data-motion="off"] .morning.is-aisle .aisle-pin {
+  height: auto; position: static; perspective: none;
 }
 
 

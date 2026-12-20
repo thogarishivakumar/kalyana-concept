@@ -197,14 +197,9 @@ button { font: inherit; color: inherit; }
 /* ---------- motion ---------- */
 html[data-motion="off"] { scroll-behavior: auto; }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
-}
+/* main.js reads the system setting once and writes it to data-motion, so a
+   reader who turns motion back on gets it back. The rules below are the only
+   place motion is switched off. */
 html[data-motion="off"] *,
 html[data-motion="off"] *::before,
 html[data-motion="off"] *::after {
