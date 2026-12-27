@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thogarishivakumar.github.io/kalyana-concept/generator-demo/sitemap.xml
